@@ -38,11 +38,11 @@ The next batch of properties used to replace default processing of received resp
 
 The next batch of properties is used for an advanced processing with plugins:
 
-* `wait` is a Boolean flag that indicates our interest in this I/O request, but we don't want to initiate it at this point. Requires `track` plugin. Default: false.
-* `bundle` is a Boolean flag that allows to bundle this request.
-* `cache` is a Boolean flag that allows to use cache for this request.
-* `track` is a Boolean flag that allows to track this request (required for bundling).
-* `mock` is a Boolean flag that allows to mock this request.
+* `wait` is a Boolean flag that indicates our interest in this I/O request, but we don't want to initiate it at this point. Requires [track](track) plugin. Default: false.
+* `bundle` is a Boolean flag that allows to bundle this request. Requires [bundle](bundle) plugin.
+* `cache` is a Boolean flag that allows to use cache for this request. Requires [cache](cache) plugin.
+* `track` is a Boolean flag that allows to track this request (required for bundling). Requires [track](track) plugin.
+* `mock` is a Boolean flag that allows to mock this request. Requires [mock](mock) plugin.
 
 See respective plugins for more details on those properties, and their default values.
 
@@ -68,6 +68,24 @@ io('http://example.com').then(
   }
 );
 ```
+
+## Returned values
+
+In case of success `io()` tries to return already decoded values from a JSON string, an XML string, or a string response itself otherwise.
+
+* If `responseType` is set, an automatically decoded response is returned as per [XMLHttpRequest](https://developer.mozilla.org/en-US/docs/Web/API/XMLHttpRequest) spec.
+* If no data is returned (responses with 204 status code, or responses for HEAD requests), an `undefined` is used as a returned value.
+* If `returnXHR` is set, the whole XHR object is returned.
+
+In case of failure `io()` returns an error object (all three types are described below) with following properties:
+
+* `xhr` &mdash; an XHR object as is. Can be `null` if a transport do not use XHR.
+* `options` &mdash; a request description described above.
+* `event` &mdash; a raw event object, which describes a problem, or `null`, if not used.
+
+Warning: in some cases instead of XHR `io()` can return `FauxXHR` object, which is a simulation of XHR. In most cases, it should be a problem.
+
+# Convenience methods
 
 ## `io.get(url|options, [query])`
 
@@ -118,18 +136,22 @@ because `delete` is a reserved word in JavaScript (not a problem nowadays). `io.
 
 Following properties are available to customize all aspects of I/O handling.
 
-## io.FailedIO
+## io.Result
 
-It is an object constructor used to indicate an underlying I/O error. It takes three arguments:
+It is an object constructor used to indicate a result of an I/O request. It takes three arguments:
 
 * `xhr` is an underlying XHR object. It can be `null` in certain cases, e.g., for JSON-P calls.
 * `options` is an original `options` object, which initialized this request.
 * `event` is an event object, which finished the request, and possibly provides more information about the error. It can be `null`.
 
-All those arguments are exposed as properties on an error object.
+All those arguments are exposed as properties on an object.
 
-Objects of this type is used for generic I/O errors, when XHR has failed to start. It is exposed so user can construct its own errors,
-or use it with `instanceof` operator.
+
+## io.FailedIO
+
+It is an object constructor based on `io.Result` used to indicate an underlying I/O error.
+
+Objects of this type is used for generic I/O errors, when XHR has failed to start. It is exposed so user can construct its own errors, or use it with `instanceof` operator.
 
 `io.FailedIO` is used as a base class for other `io` errors.
 
@@ -141,20 +163,54 @@ It is a constructor based on `io.FailedIO` with the same arguments. It is used t
 
 It is a constructor based on `io.FailedIO` with the same arguments. It is used to indicate server status errors.
 
+## `io.prefix`
+
+This property is related to making unique keys out of `options`, which can be used to track calls by [track](track), [cache](cache), and other plugins. It defines what string prefix to use when making a key. Default: `'io-'`.
+
+## `io.makeKey(options)`
+
+This function defines a function that takes `options` and returns a unique key as a string.
+
+The default concatenates `io.prefix` value with a method name, dash, and a url.
+
+For example, when requesting `http://example.com/` with GET, it will produce a following key: `'io-GET-http://example.com/'`.
+
 ## `io.makeQuery(dict)`
 
-This function takes a key/value dictionary object and returns a correctly encoded query string. Values are assumed to be strings, or arrays of strings.
-The latter are used to form multiple values with the same key.
+This function takes a key/value dictionary object and returns a correctly encoded query string. Values are assumed to be strings, or arrays of strings. The latter are used to form multiple values with the same key.
+
+## `io.buildUrl(options)`
+
+This function takes `options` object and returns a URL string for that I/O request. It may include a query string derived from `query` and `data` properties depending on `method`.
+
+## `io.processOptions(options)`
+
+This function is called to transform `io()`'s `options`. Before calling this function, if `options` is a string,
+it is assumed to be a URL, and new options object is formed:
+
+```js
+{
+  url: url
+}
+```
+
+It ensures that the argument of `io.processOptions()` is always an object.
+
+The default implementation returns its argument as is.
+
+This function is exposed solely to be replaced, or augmented (AOP-style) by users to accommodate unique requirements.
 
 ## `io.processSuccess(result)`
 
 It is called when I/O itself was successful. It will be called even if a server returned an error. It is its job to detect such errors and respond accordingly.
 
-A result object has three properties:
+A result object can be of `io.Result`. In this case it has three properties:
 
 * `xhr` is an underlying XHR object to process.
 * `options` is an original `options` object, which initialized this request.
 * `event` is a [load event](https://developer.mozilla.org/en-US/docs/Web/Events/load) object, which finished the request. It can be `null`.
+
+Any other value is returned as is.
 
 This function is the first in the promise's `then`-chain. It performs following actions:
 
@@ -182,23 +238,6 @@ If XHR is not available (e.g., for JSON-P requests), `null` is used.
 
 This function can be overwritten for individual requests in `io()`'s `options` as `processFailure` property.
 
-## `io.processOptions(options)`
-
-This function is called to transform `io()`'s `options`. Before calling this function, if `options` is a string,
-it is assumed to be a URL, and new options object is formed:
-
-```js
-{
-  url: url
-}
-```
-
-It ensures that the argument of `io.processOPtions()` is always an object.
-
-The default implementation returns its argument as is.
-
-This function is exposed solely to be replaced, or augmented (AOP-style) by users to accommodate unique requirements.
-
 ## `io.processData(xhr, options, data)`
 
 This procedure is used to configure an XHR object, and return a data object ready to be sent out. Arguments:
@@ -219,13 +258,34 @@ The default implementation performs following actions:
 
 This function is exposed solely to be replaced, or augmented (AOP-style) by users to accommodate unique requirements.
 
+## `io.prepareRequest(options)`
+
+It takes an I/O request's options, and returns an object with three properties:
+
+* `url` &mdash; a real URL as prepared by `io.buildUrl()`.
+* `key` &mdash; a unique key as prepared by `io.makeKey()`.
+* `data` &mdash; a data payload object, or `null` depending on what we need to send with a request.
+
+Calculating this triplet is more efficient than calling individual functions. To improve performance, it is calculated only once per request. While `io.buildUrl()` is used directly, other properties are calculated inline using similar algorithms.
+
+## `io.transports`
+
+It is an dictionary object for transports. Its keys correspond to transport names, while values are transport handling functions. See [Transport](Transport) for more details.
+
+## `io.makeVerb(verb, property)`
+
 ## `io.request(options)`
 
 This is the main function that actually starts an I/O request. It sets up an XHR object, forms a query string,
 calls `io.processData()`, and controls a returned promise.
 
 The only argument is `options` like in `io()` function. If it was a string (a URL), it is transformed to a minimal object as described above.
-It returns a promise, which will be resolved with `result` object (see `io.processSuccess()` above for details), or `error` object
-(see `io.processFailure()` for details). Both `io.processSuccess()` and `io.processFailure()` will be attached to this promise.
+It returns a promise, which will be resolved with `result` object (see `io.processSuccess()` above for details), or `error` object (see `io.processFailure()` for details). Both `io.processSuccess()` and `io.processFailure()` will be attached to this promise.
 
 This function is exposed solely to be replaced, or augmented (AOP-style) by users to accommodate unique requirements.
+
+## `io.services`
+
+## `io.attach(service)`
+
+## `io.detach(name)`
