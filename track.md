@@ -1,5 +1,9 @@
 `io.track` tracks I/O requests in flight. Duplicated requests are not issued, but a promise for an unfinished request is reused. It allows to register requests initiated outside of `io`, and register requests without initiating an I/O. `io.track` serves as a companion for [cache](cache) and [bundle](bundle) services.
 
+# Logic
+
+If `options` object has a Boolean property `cache`, it tells the cache service to process or ignore a request. Otherwise a default algorithm is used described in [Service](Service) documentation.
+
 # Exposed properties
 
 As any service, `io.track` works transparently with `io`, but it exposes some helpers.
