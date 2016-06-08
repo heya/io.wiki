@@ -16,9 +16,9 @@ In order to use bundling, a simple server-side code is required. A reference imp
 I/O is a major bottleneck of web applications. Every request incurs penalties including:
 
 * DNS lookup (expensive, but amortized after the first access).
-* Establishing a connection (amortized by HTTP/1.1 by reuse a connection).
+* Establishing a connection (amortized by HTTP/1.1 by reusing a connection).
 * Network lag for every single I/O action (especially suffered by mobile users).
-* Compression inefficiency (when similar payload compressed separately).
+* Compression inefficiency (when similar payload is compressed separately).
 
 On top of that browsers restrict a number of active I/O requests per host to 2-8 depending on a browser
 (see for example [Maximum concurrent connections to the same domain for browsers](http://sgdev-blog.blogspot.com/2014/01/maximum-concurrent-connection-to-same.html)).
