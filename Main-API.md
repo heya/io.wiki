@@ -132,7 +132,7 @@ The returned value is a promise (see `io()` for details).
 The other way to initiate a DELETE request is to call `io['delete']()`, which is less convenient than calling `io.remove()`,
 because `delete` is a reserved word in JavaScript (not a problem nowadays). `io.remove()` is an alias of this function.
 
-# Exposed properties of `io`
+# Exposed properties
 
 Following properties are available to customize all aspects of I/O handling.
 
