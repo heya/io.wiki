@@ -30,8 +30,8 @@ See the [main API](Main-API) for more details.
 
 Following simple transports are there as well:
 
-* `io.jsonp()` &mdash; make a JSON-P call &mdash; requires a separate plugin [jsonp](jsonp).
-* `io.load()` &mdash; include a Javascript with `<script>` &mdash; requires a separate plugin [load](load).
+* [jsonp](jsonp) &mdash; make a JSON-P call.
+* [load](load) &mdash; include a Javascript with `<script>`.
 
 And following services, which work transparently with the above API:
 
