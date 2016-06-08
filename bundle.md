@@ -1,7 +1,7 @@
 `io.bundle` provides high-level tools to orchestrate I/O. It bundles several requests in one transparently:
 
 * A bundle is transferred as one, receives a response, which is unbundled transparently too. User should not modify their code.
-* Bundling can be done using a time window, e.g., 40 milliseconds.
+* Bundling can be done automatically using a time window, e.g., 40 milliseconds, or manually.
 * All current subscribers for a resource (who submitted `io()` requests for it) will be notified on unbundling.
   * Additionally results can be cached (see [cache](cache) service), so future requests can be satisfied immediately.
   * It provides a foundation to request resources ahead of time.
