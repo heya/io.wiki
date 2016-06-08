@@ -3,7 +3,7 @@
 `io` is used on browser to communicate with servers. It is a thin wrapper over
 [XMLHttpRequest](https://developer.mozilla.org/en-US/docs/Web/API/XMLHttpRequest) AKA **XHR**
 based on promises (special fast implementation of promises is provided with [heya-async](https://github.com/heya/async)).
-With its modular design it can use other transports ([JSON-P](http://json-p.org/) and `<script>` come included), and I/O orchestration plugins (an application-level cache, a bundle service, and track for I/O requests), as well as flexible I/O mocking facilities.
+With its modular design it can use other transports ([JSON-P](http://json-p.org/) and `<script>` come included), and I/O orchestration services (an application-level cache, a bundle service, and track for I/O requests), as well as flexible I/O mocking facilities.
 
 It is three main purposes:
 
@@ -28,12 +28,12 @@ All of them are built on top of:
 
 See the [main API](Main-API) for more details.
 
-Following simple transports is there as well:
+Following simple transports are there as well:
 
 * `io.jsonp()` &mdash; make a JSON-P call &mdash; requires a separate plugin [jsonp](jsonp).
 * `io.load()` &mdash; include a Javascript with `<script>` &mdash; requires a separate plugin [load](load).
 
-And following plugins, which work transparently with the above API:
+And following services, which work transparently with the above API:
 
 * [bundle](bundle) &mdash; bundles several calls together, sends them as a bundle, perform I/O locally on server, which sends the results back, unbundles them, and returns transparently to subscribers.
   * This plugin requires a server-side counterpart. The reference implementation for node.js and express.js is provided in [heya-bundler](https://github.com/heya/bundler).
