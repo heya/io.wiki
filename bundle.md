@@ -1,21 +1,15 @@
-`bundle` provides high-level tools to orchestrate I/O:
+`io.bundle` provides high-level tools to orchestrate I/O. It bundles several requests in one transparently:
 
-* Watch for I/O requests in progress.
-  * If there is a request for a resource already requested, but not received yet, do not initiate a new I/O request, but wait for the first one to be completed.
-* Provide an application-level cache.
-  * If there is a request for a resource already in cache, return it, instead of initiating a new I/O request.
-  * This cache is different from browser cache, and governed solely by an application logic.
-* Bundle several requests in one transparently.
-  * A bundle is transferred as one, receives a response, which is unbundled transparently too. User should not modify their code.
-  * Bundling can be done using a time window, e.g., 40 milliseconds.
-  * All current subscribers for a resource (who submitted `io()` requests for it) will be notified on unbundling.
-    Additionally results can be cached, so future requests can be satisfied immediately.
-    It provides a foundation to request resources ahead of time.
-  * User can request a resource and supply an additional bunch for related resources, which can be cached for future use.
-  * A simple request can return a bundle, which will be stored in cache for future use.
-  * Pre-fetching: provisions are made to facilitate data requests before loading any JavaScript libraries to improve web pages' time-to-be-useful greatly.
+* A bundle is transferred as one, receives a response, which is unbundled transparently too. User should not modify their code.
+* Bundling can be done using a time window, e.g., 40 milliseconds.
+* All current subscribers for a resource (who submitted `io()` requests for it) will be notified on unbundling.
+  * Additionally results can be cached (see [cache](cache) service), so future requests can be satisfied immediately.
+  * It provides a foundation to request resources ahead of time.
+* User can request a resource and supply an additional bunch for related resources, which can be cached for future use.
+* A simple request can return a bundle, which will be stored in cache for future use.
+* Pre-fetching: provisions are made to facilitate data requests before loading any JavaScript libraries to improve web pages' time-to-be-useful greatly.
 
-In order to use bundling, a simple server-side code is required. A reference implementation in JavaScript is provided.
+In order to use bundling, a simple server-side code is required. A reference implementation in JavaScript is provided by [heya-bundler](https://github.com/heya/bundler).
 
 # Why bundle?
 
@@ -32,8 +26,7 @@ Additionally different protocols may have more restrictions.
 
 Spreading requests across multiple hosts are not always possible, and incurs an overhead of an additional DNS lookup, which is an expensive procedure.
 
-These problems are not new and there are numerous strategies to deal with them. But almost all of them assume that we are dealing with static resources.
-We know how to:
+These problems are not new and there are numerous strategies to deal with them. But almost all of them assume that we are dealing with static resources. We know how to:
 
 * Bundle like resources for better compression and to reduce a number of I/O requests:
   * Concatenate CSS together.
@@ -80,16 +73,13 @@ An application-level cache opens up even more opportunities to speed things up:
 * Data requests and bundles can be issued before even loading any JavaScript library, making data ready when a web application just started to initialize.
 * Special endpoints can be created that return a bundle when requested to populate the cache in advance before individual data requests even made.
 
-Future versions of a bundler, or custom bundlers, can incorporate more complex techniques, like issuing requests depending on results of other requests
-without round-tripping to a client.
+Future versions of a bundler, or custom bundlers, can incorporate more complex techniques, like issuing requests depending on results of other requests without round-tripping to a client.
 
-`bundle` defines a simple protocol to exchange bundles, and provides a reference implementation in JavaScript for [Express](http://expressjs.com/).
+# Logic
 
-# The main API
+If `options` object has a Boolean property `bundle`, it tells the bundle service to process or ignore a request. Otherwise a default algorithm is used described in [Service](Service) documentation.
 
-It is exactly the same as for `io()`. See there for details.
-
-# Exposed properties of `io.bundle`
+# Exposed properties
 
 Following properties are available to customize all aspects of the advanced I/O handling.
 
