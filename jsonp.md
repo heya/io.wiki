@@ -33,7 +33,7 @@ Following helper methods, which are defined in `io` are not used:
 * `io.request()` &mdash; we do not use XHR.
 * `io.processSuccess()` &mdash; we don't need to extract data from XHR using different formats, because it is already provided.
 
-Because `io.jsonp()` does not participate in the main `io` workflow, it is not affected by high-level tools like `io-bundle`.
+Because `io.jsonp()` does not participate in the main `io` workflow, it is not affected by high-level tools like `io.bundle`.
 
 Certain optional properties of `options` are ignored completely:
 
