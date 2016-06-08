@@ -26,7 +26,7 @@ All of them are built on top of:
 
 `io` exposes various parameters to customize its behavior including join points suitable for [AOP](https://en.wikipedia.org/wiki/Aspect-oriented_programming) and functional replacement techniques.
 
-See the main API for more details.
+See the [main API](Main-API) for more details.
 
 Following simple transports is there as well:
 
