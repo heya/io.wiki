@@ -47,11 +47,8 @@ And even with HTTP/2 in place we still can leverage some application-specific in
 
 Generally on the client side we have two contradictory trends:
 
-1. Requesting all data at once reduces number of I/O requests, yet suitable more for monolithic applications.
-   While individual components can pick pieces of common data, it is starts to get out of hand, when they want to update,
-   or refresh relevant pieces separately.
-2. Splitting a web application on manageable components, makes for better design, but almost inevitably increases a number
-   of small I/O requests, or introduces an awkward API to fetch/store data.
+1. Requesting all data at once reduces number of I/O requests, yet suitable more for monolithic applications. While individual components can pick pieces of common data, it starts to get out of hand, when they want to update, or refresh relevant pieces separately.
+2. Splitting a web application on manageable components, makes for better design, but almost inevitably increases a number of small I/O requests, or introduces an awkward API to fetch/store data. Some frameworks force to isolate data from components, and deal with it separately breaking encapsulation.
 
 In order to speed up a web application the following architecture is introduced:
 
