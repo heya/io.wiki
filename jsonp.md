@@ -1,10 +1,10 @@
 `jsonp()` is a helper to make [JSON-P](http://json-p.org/) calls based on the general infrastructure of `io()`.
 
-## The main API
+# The main API
 
 `io.jsonp()` is modelled on `io.get()`. It supports the same arguments, and returns a promise.
 
-### `io.jsonp(url|options, [query])`
+## `io.jsonp(url|options, [query])`
 
 `io.jsonp()` initiates a JSON-P request by creating a script element. It takes two arguments:
 
