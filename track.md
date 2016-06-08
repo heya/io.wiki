@@ -2,7 +2,7 @@
 
 # Logic
 
-If `options` object has a Boolean property `cache`, it tells the cache service to process or ignore a request. Otherwise a default algorithm is used described in [Service](Service) documentation.
+If `options` object has a Boolean property `track`, it tells the track service to process or ignore a request. Otherwise a default algorithm is used described in [Service](Service) documentation.
 
 # Exposed properties
 
