@@ -9,9 +9,9 @@
 * A simple request can return a bundle, which will be stored in cache for future use.
 * Pre-fetching: provisions are made to facilitate data requests before loading any JavaScript libraries to improve web pages' time-to-be-useful greatly.
 
-In order to use bundling, a simple server-side code is required. A reference implementation in JavaScript is provided by [heya-bundler](https://github.com/heya/bundler).
+In order to use bundling, a simple server-side code is required. A reference implementation in JavaScript is provided by [heya-bundler](https://github.com/heya/bundler). If you want to implement it in a different language, or an environment, take a look at [protocol spec](https://github.com/heya/bundler/wiki/Protocol).
 
-Rationale of bundling discussed in [Why bundle?](Why-bundle%3F).
+Rationale of bundling discussed in [Why bundle?](Why-bundle%3F)
 
 This service requires [track](track) to be active. If used with [cache](cache), it can save bundled results for future use. In general, [cache](cache) is a recommended companion service.
 
