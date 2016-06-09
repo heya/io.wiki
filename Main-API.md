@@ -272,20 +272,62 @@ Calculating this triplet is more efficient than calling individual functions. To
 
 It is an dictionary object for transports. Its keys correspond to transport names, while values are transport handling functions. See [Transport](Transport) for more details.
 
-## `io.makeVerb(verb, property)`
+## `io.makeVerb(value, property)`
 
-## `io.request(options)`
+A helper function that creates a function that augments an `options` object with a method or a transport:
 
-This is the main function that actually starts an I/O request. It sets up an XHR object, forms a query string,
-calls `io.processData()`, and controls a returned promise.
+* `value` &mdash; a value to assign.
+* `property` &mdash; a property name to assign. Default: `'method'`.
 
-The only argument is `options` like in `io()` function. If it was a string (a URL), it is transformed to a minimal object as described above.
-It returns a promise, which will be resolved with `result` object (see `io.processSuccess()` above for details), or `error` object (see `io.processFailure()` for details). Both `io.processSuccess()` and `io.processFailure()` will be attached to this promise.
+Examples:
 
-This function is exposed solely to be replaced, or augmented (AOP-style) by users to accommodate unique requirements.
+```js
+// make a new HTTP verb:
+io.doit = io.makeVerb('DOIT');
+
+// make a transport helper:
+io.jsonpi = io.makeVerb('jsonpi', 'transport');
+
+// use them:
+async.par(
+  io.doit('/a', {q: 1}),
+  io.jsonpi('/b')
+).then(function () {
+  console.log('ALL DONE!');
+});
+```
+
+## `io.request(options, prep, level)`
+
+This is the main function that processes an I/O request. Its parameters:
+
+* `options` &mdash; an `options` object, which describes an I/O request.
+* `prep` &mdash; an optional helper object made by `io.prepareRequest()`. It will be recreated from `options`, if not specified.
+* `level` &mdash` an optional index number, which is used to start checking services. If not specified, the services will be checked starting with the highest priority one. It is used by services to skip part of services, which already refused to accept this request.
+
+The function returns a promise.
+
+Its algorithm:
+
+* Check services by priority from the highest to the lowest.
+  * As soon as a service returns a promise, return it.
+* Check transports, and call a match.
+* Otherwise try to make an XHR call.
 
 ## `io.services`
 
+An array of service records sorted by priority from the lowest to the highest. Each record is an object with following properties:
+
+* `name` &mdash; a unique service name.
+* `priority` &mdash; a number usually from 0 to 100. The higher priority, the earlier a service is consulted.
+* `callback` &mdash; a service handler function. See [Service](Service) for more details.
+
+`io.services` is a registry of active services, and used by `io.request()`.
+
 ## `io.attach(service)`
 
+Includes a service into the registry. `service` is an object described above in `io.services`.
+
 ## `io.detach(name)`
+
+Removes a service from the registry by its name.
