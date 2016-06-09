@@ -29,13 +29,13 @@ io.bundle.attach();
 // now we can collect requests
 
 // ...
-io.get(url1).then(/* ... */).done(/* ... */);
+io.get(url1).then(/* ... */).then(/* ... */);
 
 // ...
-io.get(url2).done(/* ... */);
+io.get(url2).then(/* ... */);
 
 // ...
-io.get(url3).done(/* ... */);
+io.get(url3).then(/* ... */);
 
 // all three requests will be sent as one bundle
 ```
@@ -96,13 +96,13 @@ io.bundle.attach();
 // now we can collect requests
 
 // ...
-io.get(url1).then(/* ... */).done(/* ... */);
+io.get(url1).then(/* ... */).then(/* ... */);
 
 // ...
-io.get(url2).done(/* ... */);
+io.get(url2).then(/* ... */);
 
 // ...
-io.get(url3).done(/* ... */);
+io.get(url3).then(/* ... */);
 
 // all three requests will be sent as one bundle
 ```
