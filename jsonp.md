@@ -23,6 +23,10 @@ By default it is assumed to be `'callback'`, but it can be overwritten with `opt
 When a callback is called, or its script element has failed to load properly, the script element is removed from DOM,
 and the callback name is removed from the global scope.
 
+## `options.callback`
+
+This property sets a name for a callback. Default: `'callback'`.
+
 # Differences with `io()`
 
 One obvious difference is the lack of an XHR object. Everywhere it is expected, `null` is used.
