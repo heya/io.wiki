@@ -41,4 +41,14 @@ And following services, which work transparently with the above API:
 * [track](track) &mdash; tracks I/O reusing duplicated requests, waiting for a request in flight, instead of issuing another request, and so on.
 * [mock](mock) &mdash; allows to intercept and process I/O requests on client by returning constants or calculated values, redirecting, and so on. A must for writing tests!
 
-Don't forget to look into the [cookbook](cookbook).
+Don't forget to look into the cookbooks:
+
+* [Cookbook: main](Cookbook:-main)
+* Services:
+  * [Cookbook: bundle](Cookbook:-bundle)
+  * [Cookbook: cache](Cookbook:-cache)
+  * [Cookbook: mock](Cookbook:-mock)
+  * [Cookbook: track](Cookbook:-track)
+* Transports:
+  * [Cookbook: jsonp](Cookbook:-jsonp)
+  * [Cookbook: load](Cookbook:-load)
