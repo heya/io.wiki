@@ -153,19 +153,19 @@ Somewhere in `our.js` but after `bundle.js` is loaded we may deal with our pre-f
 
 (function () {
   'use strict';
-  io.bundle.attach();
+  heya.io.bundle.attach();
 
   // processing an initial bundle
   if (window.__io_initial_options) {
     // register I/O requests in progress
-    io.bundle.fly(window.__io_initial_options);
+    heya.io.bundle.fly(window.__io_initial_options);
     delete window.__io_initial_options;
     // if we don't fly() them, they can be reinitiated
     // by our code that requests those resources
   }
   if (window.__io_initial_bundle) {
     // if data have arrived => unbundle it
-    io.bundle.unbundle(window.__io_initial_bundle);
+    heya.io.bundle.unbundle(window.__io_initial_bundle);
     delete window.__io_initial_bundle;
   }
 }());
@@ -193,7 +193,7 @@ The code will be similar to the previous pre-fetch case.
           var data = JSON.parse(xhr.responseText);
           if (window.heya && heya.io && heya.io.bundle) {
             // if io.bundle is ready, use it to unbundle
-            io.bundle.unbundle(data);
+            heya.io.bundle.unbundle(data);
           } else {
             // otherwise store it for future unbundling
             window.__io_initial_bundle = data;
