@@ -57,6 +57,20 @@ Using globals is easy too, but require to be careful with dependencies:
 </html>
 ```
 
+### Dependencies
+
+Implicitly `io` does not depend on any other package. Following internal dependencies are exist between files in `dist/`:
+
+* `io.js` &mdash; no dependencies.
+* `FauxXHR.js` &mdash; no dependencies.
+* `scaffold.js` &mdash; no dependencies
+* `jsonp.js` &mdash; `io.js`
+* `load.js` &mdash; `io.js`
+* `track.js` &mdash; `io.js`, `scaffold.js`
+* `cache.js` &mdash; `io.js`, `scaffold.js`, `FauxXHR.js`
+* `bundle.js` &mdash; `io.js`, `scaffold.js`, `track.js`, `FauxXHR.js`
+* `mock.js` &mdash; `io.js`, `scaffold.js`, `FauxXHR.js`
+
 # Make GET request
 
 ```js
