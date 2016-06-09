@@ -10,7 +10,7 @@ This procedure associates a callback with a URL. If a URL ends with `'*'`, it as
 
 `callback` takes the same parameters as [Service](Service). It can return a full-blown XHR object &mdash; useful to simulate headers, and server errors &mdash; see `io.mock.makeXHR()` below for details, or a promise, or an actual value.
 
-See the [cookbook](cookbook) for ideas.
+See the [Cookbook: mock](./Cookbook:-mock) for ideas.
 
 # Exposed properties
 
