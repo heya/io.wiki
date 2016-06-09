@@ -45,10 +45,10 @@ Don't forget to look into the cookbooks:
 
 * [Cookbook: main](./Cookbook:-main)
 * Services:
-  * [Cookbook: bundle](Cookbook%3A-bundle)
-  * [Cookbook: cache](Cookbook:-cache)
-  * [Cookbook: mock](Cookbook:-mock)
-  * [Cookbook: track](Cookbook:-track)
+  * [Cookbook: bundle](./Cookbook:-bundle)
+  * [Cookbook: cache](./Cookbook:-cache)
+  * [Cookbook: mock](./Cookbook:-mock)
+  * [Cookbook: track](./Cookbook:-track)
 * Transports:
-  * [Cookbook: jsonp](Cookbook:-jsonp)
-  * [Cookbook: load](Cookbook:-load)
+  * [Cookbook: jsonp](./Cookbook:-jsonp)
+  * [Cookbook: load](./Cookbook:-load)
