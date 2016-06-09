@@ -1,23 +1,16 @@
-# `io.bundle`
-
-In order to use `io.bundle` make sure that following files are included in the following order:
-
-* `io.js`
-* `FauxXHR.js`
-* `bundle.js`
-
-After that `io.bundle` should be enabled:
+In order to use `io.bundle` make sure that it is enabled:
 
 ```js
 // set custom properties (can be done at any time)
 io.bundle.waitTime = 30; // ms
 io.bundle.url = '/custom/bundle'; // URL for a bundler
+// defaults are sane, so you are unlikely to modify anything
 
 // activate the package
 io.bundle.attach();
 ```
 
-## Time-based bundling
+# Time-based bundling
 
 By default bundles are formed within 20ms window. That's probably enough to capture all I/O requests issued on a current execution thread,
 and even requests that delayed by DOM layout events. Just enable `io.bundle`, and it should start working.
@@ -40,7 +33,7 @@ io.get(url3).then(/* ... */);
 // all three requests will be sent as one bundle
 ```
 
-## Explicit bundling
+# Explicit bundling
 
 If we know when we issue requests, we can opt in for an explicit collecting of bundles:
 
@@ -66,7 +59,7 @@ io.bundle.attach();
 io.bundle.submit([url1, url2, url3]);
 ```
 
-## `heya-defer`-based bundling
+# `heya-defer`-based bundling
 
 Time-based bundling introduces a necessary delay, when a bundle is collected. If we want to reduce it as much as possible,
 and we are fine with collecting requests only from a current execution thread, we may use [heya-defer](https://github.com/heya/defer) for that:
@@ -107,7 +100,7 @@ io.get(url3).then(/* ... */);
 // all three requests will be sent as one bundle
 ```
 
-## Pre-fetching
+# Pre-fetching
 
 We can issue a bundle request before actually loading any JavaScript library. This way we shifted a data acquisition way forward, so our code will wait less, or, potentially, data will be ready by the time we can consume it.
 
@@ -178,7 +171,7 @@ Somewhere in `our.js` but after `bundle.js` is loaded we may deal with our pre-f
 }());
 ```
 
-## Pre-fetching with a custom endpoint
+# Pre-fetching with a custom endpoint
 
 We may create a custom endpoint, which will return a custom bundle with mosts responses required in the future.
 Frequently, such endpoint takes no direct arguments figuring out details from a session object.
