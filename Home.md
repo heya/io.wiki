@@ -5,7 +5,7 @@
 based on promises (special fast implementation of promises is provided with [heya-async](https://github.com/heya/async)).
 With its modular design it can use other transports ([JSON-P](http://json-p.org/) and `<script>` come included), and I/O orchestration services (an application-level cache, a bundle service, and track for I/O requests), as well as flexible I/O mocking facilities.
 
-It is three main purposes:
+It has three main purposes:
 
 1. Provide a convenient flexible helper to code I/O requests.
 2. Provide a way to customize an I/O handling to account for peculiarities of a given server environment including URL rewriting, handling custom error envelopes, implementing application-specific retries, and so on.
