@@ -136,7 +136,7 @@ because `delete` is a reserved word in JavaScript (not a problem nowadays). `io.
 
 Following properties are available to customize all aspects of I/O handling.
 
-## io.Result
+## `io.Result`
 
 It is an object constructor used to indicate a result of an I/O request. It takes three arguments:
 
@@ -147,7 +147,7 @@ It is an object constructor used to indicate a result of an I/O request. It take
 All those arguments are exposed as properties on an object.
 
 
-## io.FailedIO
+## `io.FailedIO`
 
 It is an object constructor based on `io.Result` used to indicate an underlying I/O error.
 
@@ -155,13 +155,23 @@ Objects of this type is used for generic I/O errors, when XHR has failed to star
 
 `io.FailedIO` is used as a base class for other `io` errors.
 
-## io.TimedOut
+## `io.TimedOut`
 
 It is a constructor based on `io.FailedIO` with the same arguments. It is used to indicate timeout errors.
 
-## io.BadStatus
+## `io.BadStatus`
 
 It is a constructor based on `io.FailedIO` with the same arguments. It is used to indicate server status errors.
+
+## `io.FauxDeferred`
+
+It is a deferred object constructor (see [heya-async wiki](https://github.com/heya/async/wiki) for explanations) made out of the standard [Promise](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Promise).
+
+## `io.Deferred`
+
+It is a deferred object constructor used by `io` to construct promises. Default: `io.FauxDeferred`.
+
+While `io.FauxDeferred` is very compact, it is not always a suitable solution: it is based on `Promise`, which is not always available on modern browsers (see [Can I use Promises?](http://caniuse.com/#feat=promises)). Theoretically `io` can work with any compliant deferred, it was extensively tested with [FastDeferred](https://github.com/heya/async/wiki/async.FastDeferred) and [Deferred](https://github.com/heya/async/wiki/async.Deferred) of [heya-async](https://github.com/heya/async), and can use its extended features: progress callbacks, and cancellation of I/O requests. Import a deferred of your choosing, and assign it to `io.Deferred`.
 
 ## `io.prefix`
 
