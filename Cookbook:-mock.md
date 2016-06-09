@@ -85,3 +85,13 @@ io.mock('/url', function () {
   });
 });
 ```
+
+# Simulate a server error
+
+```js
+io.mock('/url', function () {
+  return io.mock.makeXHR({
+    status: 500
+  });
+});
+```
