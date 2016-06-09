@@ -1,0 +1,87 @@
+In order to use `io.mock` make sure that it is enabled:
+
+```js
+// activate the package
+io.mock.attach();
+```
+
+# Catch requests by an exact URL
+
+```js 
+io.mock('/url', function () {
+  // return something
+});
+
+// ...
+
+io.mock('/url').then function (value) {
+  // gets our mocked value
+});
+
+io.mock('/url/a').then function (value) {
+  // unmocked request
+});
+```
+
+# Catch requests by a prefix
+
+```js 
+io.mock('/url*', function () {
+  // return something
+});
+
+// ...
+
+io.mock('/url').then function (value) {
+  // gets our mocked value
+});
+
+io.mock('/url/a').then function (value) {
+  // gets our mocked value
+});
+```
+
+# Return a constant value
+
+```js
+io.mock('/url', function () {
+  return 42;
+});
+
+// ...
+
+io.get('/url').then(function (value) {
+  console.log('Got:', value);
+});
+// prints: Got: 42
+```
+
+# Redirect
+
+```js
+io.mock('/a', function () {
+  return io.get('/b');
+});
+```
+
+# Introduce delay
+
+We use [timeout](https://github.com/heya/async/wiki/async.timeout) of [heya-async](https://github.com/heya/async):
+
+```js
+io.mock('/url', function () {
+  return timeout.resolve(500, io.Deferred).then(function () {
+    return 42;
+  });
+});
+```
+
+# Cascade calls
+
+```js
+io.mock('/url', function () {
+  return io.get('/a').then(function (value) {
+    return io.get('/b', {q: value.id});
+  });
+});
+```
