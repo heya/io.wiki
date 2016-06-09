@@ -112,6 +112,16 @@ This procedure is related to pre-fetching. It registers a bundle as being in pro
 
 See the [cookbook](cookbook) for examples of use.
 
+## `io.bundle.pending`
+
+This is a dictionary object, which collects bundle requests. Keys are unique keys made by `io.makeKey(options)` or `io.prepareRequest(options)` (see the [main API](Main-API)). Values are objects with following properties:
+
+* `options` &mdash; an original `options` object.
+* `prep` &mdash; an object produced by `io.prepareRequest(options)` (see the [main API](Main-API)).
+* `level` &mdash; an index number of the bundle service.
+
+Essentially all three properties are copies of the bundle service parameters. See [Service](Service) for more details.
+
 ## Standard service properties
 
 See [Service](Service) documentation for more details.
