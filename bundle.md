@@ -51,7 +51,7 @@ If it is 0, no time-based bundle collection takes place. Any other value causes 
 * The bigger the wait time, the bigger the delay before issuing a bundle. For example, if we wait for 10 seconds, it means that our first I/O request will be delayed by 10 whole seconds. It is very likely that instead of a speed up we got ourselves a massive delay.
 * Usually an application issues a limited amout of I/O requests before staring to wait for responses. It means that starting from a certain moment increasing the wait time will fail to collect more requests slowing down our application needlessly.
 
-In many cases we want to collect requests made during a current thread. If this is a case, consider issuing `io.bundle.start()` and `io.bundle.commit()` with `heya-defer` facilities (see the [Cookbook: bundle](Cookbook:-bundle)).
+In many cases we want to collect requests made during a current thread. If this is a case, consider issuing `io.bundle.start()` and `io.bundle.commit()` with `heya-defer` facilities (see the [Cookbook: bundle](./Cookbook:-bundle)).
 
 ## `io.bundle.url`
 
@@ -110,7 +110,7 @@ It returns a promise for the main request. It is assumed that individual request
 
 This procedure is related to pre-fetching. It registers a bundle as being in progress without initiating actual requests. It returns no value, and takes one argument: a bundle as an array of `options`.
 
-See the [Cookbook: bundle](Cookbook:-bundle) for examples of use.
+See the [Cookbook: bundle](./Cookbook:-bundle) for examples of use.
 
 ## `io.bundle.pending`
 
