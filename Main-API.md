@@ -270,7 +270,7 @@ Calculating this triplet is more efficient than calling individual functions. To
 
 ## `io.transports`
 
-It is an dictionary object for transports. Its keys correspond to transport names, while values are transport handling functions. See [Transport](Transport) for more details.
+It is a dictionary object for transports. Its keys correspond to transport names, while values are transport handling functions. See [Transport](Transport) for more details.
 
 ## `io.makeVerb(value, property)`
 
