@@ -1,0 +1,175 @@
+# How to include `heya-io`
+
+`heya-io` can be installed with `npm` (newer versions instal packages using a flat structure) or `bower`. The former puts packages into `node_modules/`, the latter puts into `bower_components/`. In examples below we assume that `npm` was used.
+
+## AMD
+
+[AMD](http://requirejs.org/docs/whyamd.html) is the easiest option, because it takes care of all dependencies. Example (based on [tests.html](https://github.com/heya/io/blob/master/tests/tests.html)):
+
+```html
+<!DOCTYPE html>
+<html>
+  <head>
+    <title>Example</title>
+    <script>
+      require.config({
+        baseUrl: ".",
+        packages: [
+          {name: "heya-async", location: "node_modules/heya-async"},
+          {name: "heya-io", location: "node_modules/heya-io"}
+        ],
+        paths: {
+          domReady: "http://cdnjs.cloudflare.com/ajax/libs/require-domReady/2.0.1/domReady.min"
+        }
+      });
+      require(["heya-io/io", "heya-async/FastDeferred", "domReady!"], function(io, Deferred){
+        io.Deferred = Deferred; // use custom fast deferred
+        // more code that use io()
+      });
+    </script>
+  </head>
+  <body>
+    <!-- some HTML stuff -->
+  </body>
+</html>
+```
+
+## Globals
+
+Using globals is easy too, but require to be careful with dependencies:
+
+```html
+<!DOCTYPE html>
+<html>
+  <head>
+    <title>Example</title>
+    <script src="node_modules/heya-async/dist/Micro.js"></script>
+    <script src="node_modules/heya-async/dist/FastDeferred.js"></script>
+    <script src="node_modules/heya-io/dist/io.js"></script>
+    <script>
+      heya.io.Deferred = heya.async.FastDeferred;
+      // more code that use io()
+    </script>
+  </head>
+  <body>
+    <!-- some HTML stuff -->
+  </body>
+</html>
+```
+
+# Make GET request
+
+```js
+io.get('/url').then(function (value) {
+  console.log('got:', value);
+});
+```
+
+# Make GET request with a query
+
+```js
+io.get('/url', {a: 1, b: 'x'}).then(function (value) {
+  // GET /url?a=1&b=x
+  console.log('got:', value);
+});
+```
+
+# Make various REST requests
+
+```js
+
+function done() { console.log('done'); }
+
+io.post('/things', {name: 'Bob', age: 42}).then(done);
+io.put('/things/5', {name: 'Alice', age: 33}).then(done);
+io.patch('/things/7', {age: 14}).then(done);
+io.remove('/things/3').then(done); 
+```
+
+# Check if present
+
+```js
+io.head('/url', {q: 1}).then(function () {
+  console.log('present');
+}).catch(function () {
+  console.log('missing');
+});
+```
+
+# Check for an error
+
+```js
+io.get('/url').then(function (value) {
+  // do something with value
+}).catch(function (value) {
+  if (value instanceof io.BadStatus) {
+    console.log('Bad server status:', value.xhr.status);
+  } else if (value instance io.TimedOut) {
+    console.log('I/O has timed out');
+  } else if (value instance io.FailedIO) {
+    console.log('Cannot initiate an I/O request');
+  } else {
+    console.log('Error:', value);
+  }
+});
+```
+
+# Check for headers
+
+```js
+io.get({
+  url: '/url',
+  returnXML: true
+}).then(function (xhr) {
+  console.log('Content-Type:', xhr.getResponseHeader('Content-Type'));
+});
+```
+
+# Work with raw XHR
+
+```js
+io.get({
+  url: '/url',
+  returnXML: true
+}).then(function (xhr) {
+  console.log('Status:', xhr.status, ' ', xhr.statusText);
+  if (xhr.responseType === 'json') {
+    console.log('JSON payload:', xhr.response);
+  } else if (/^application\/json\b/.test(xhr.getResponseHeader('Content-Type'))) {
+    console.log('JSON payload:', JSON.parse(xhr.responseText));
+  }
+});
+```
+
+# Run several requests sequentially
+
+```js
+io.get('/url', {q: 1}).then(function (value) {
+  return io.get('/url', {q: value.id});
+}).then(function (value) {
+  return io.get('/url', {q: value.id});
+}).then(function (value) {
+  console.log('Final result:', value);
+}).catch(function (value) {
+  console.log('Error while executing:'. value.options);
+});
+```
+
+# Run several requests in parallel
+
+We will use [heya-async](https://github.com/heya/async):
+
+```js
+async.par(
+  [io.get('/url', {q: 1}), io.get('/url', {q: 2})],
+  io.Deferred // we will use the same deferred
+).then(function (values) {
+  values.forEach(function (value, index) {
+    if (value instance io.FailedIO) {
+      console.log('Request #' + index + ' has failed.');
+    } else {
+      console.log('Request #' + index ':', value);
+    }
+  });
+});
+```
