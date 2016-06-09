@@ -45,7 +45,7 @@ Don't forget to look into the cookbooks:
 
 * [Cookbook: main](Cookbook:-main)
 * Services:
-  * [Cookbook: bundle](Cookbook:-bundle)
+  * [Cookbook: bundle](Cookbook%3A-bundle)
   * [Cookbook: cache](Cookbook:-cache)
   * [Cookbook: mock](Cookbook:-mock)
   * [Cookbook: track](Cookbook:-track)
