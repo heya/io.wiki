@@ -43,7 +43,7 @@ And following services, which work transparently with the above API:
 
 Don't forget to look into the cookbooks:
 
-* [Cookbook: main](Cookbook:-main)
+* [Cookbook: main](./Cookbook:-main)
 * Services:
   * [Cookbook: bundle](Cookbook%3A-bundle)
   * [Cookbook: cache](Cookbook:-cache)
