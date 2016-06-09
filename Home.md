@@ -36,7 +36,9 @@ Following simple transports are there as well:
 And following services, which work transparently with the above API:
 
 * [bundle](bundle) &mdash; bundles several calls together, sends them as a bundle, perform I/O locally on server, which sends the results back, unbundles them, and returns transparently to subscribers.
-  * This plugin requires a server-side counterpart. The reference implementation for node.js and express.js is provided in [heya-bundler](https://github.com/heya/bundler).
+  * [Why bundle?](Why-bundle%3F) &mdash; the answers!
 * [cache](cache) &mdash; an application-level flexible cache, which is completely controlled by an application.
 * [track](track) &mdash; tracks I/O reusing duplicated requests, waiting for a request in flight, instead of issuing another request, and so on.
 * [mock](mock) &mdash; allows to intercept and process I/O requests on client by returning constants or calculated values, redirecting, and so on. A must for writing tests!
+
+Don't forget to look into the [cookbook](cookbook).
