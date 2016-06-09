@@ -68,19 +68,18 @@ and we are fine with collecting requests only from a current execution thread, w
 io.bundle.waitTime = 0; // turn off a time-based bundle collection
 
 // let's attach our alternative bundling mechanism to inspect()
-var oldInspect = io.bundle.inspect;
-io.bundle.inspect = function (options) {
-  var promise = oldInspect(options);
-  if (promise) {
-    return promise;
+var oldOptIn = io.bundle.optIn;
+io.bundle.optIn = function (options) {
+  if (oldOptIn(options)) {
+    if (!io.bundle.isStarted()) {
+      io.bundle.start();
+      defer.asap(function () {
+        io.bundle.commit();
+      });
+    }
+    return true;
   }
-  if (!io.bundle.isStarted()) {
-    io.bundle.start();
-    defer.asap(function () {
-      io.bundle.commit();
-    });
-  }
-  return null;
+  return false;
 };
 
 io.bundle.attach();
@@ -91,10 +90,8 @@ io.bundle.attach();
 // ...
 io.get(url1).then(/* ... */).then(/* ... */);
 
-// ...
 io.get(url2).then(/* ... */);
 
-// ...
 io.get(url3).then(/* ... */);
 
 // all three requests will be sent as one bundle
