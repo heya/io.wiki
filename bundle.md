@@ -80,145 +80,6 @@ If `options` object has a Boolean property `bundle`, it tells the bundle service
 
 Following properties are available to customize all aspects of the advanced I/O handling.
 
-## `io.bundle.attach()`
-
-This procedure attaches `io.bundle` functionality to the `io` machinery. It has no arguments, and returns no meaningful value.
-
-## `io.bundle.detach()`
-
-This procedure tries to detach `io.bundle` from the `io` machinery. Even if it doesn't succeed, it will work in a pass-through mode.
-It has no arguments, and returns no meaningful value.
-
-## `io.bundle.isAttached()`
-
-This function has no arguments and returns a Boolean value: `true` if `io.bundle` is enabled, and `false` otherwise.
-
-## `io.bundle.defaultCache`
-
-This property defines how to handle requests, whose `options` do not specify `cache` property explicitly. Effectively it defines what the default is.
-
-It can be:
-
-* Boolean value:
-  * `true` to handle all I/O requests as cacheable by default.
-  * `false` to handle all I/O requests as non-cacheable by default.
-* Function that accepts `options` and returns a Boolean value treated as described above.
-
-By default it is a function that returns `true` for all GET requests, and `false` for all other methods.
-
-## `io.bundle.defaultBundle`
-
-This property defines how to handle requests, whose `options` do not specify `bundle` property explicitly. Effectively it defines what the default is.
-
-It can be:
-
-* Boolean value:
-  * `true` to handle all I/O requests as bundleable by default.
-  * `false` to handle all I/O requests as non-bundleable by default.
-* Function that accepts `options` and returns a Boolean value treated as described above.
-
-By default it is a function that returns `true` for all GET requests, and `false` for all other methods.
-
-## `io.bundle.canBeCached()`
-
-This property is a function that takes `options` and returns `true` to cache the result, and `false` otherwise.
-
-The default implementation performs following actions:
-
-* Checks `cache` property for presence, and returns it, if it is specified.
-* Checks if `io.bundle.defaultCache` is a function.
-  * If it is, calls it with `options` and returns its result.
-  * Otherwise returns its value.
-
-**Important**: if a request cannot be cached, cache is not checked for previously cached value either.
-
-## `io.bundle.canBeBundled()`
-
-This property is a function that takes `options` and returns `true` to cache the result, and `false` otherwise.
-
-The default implementation performs following actions:
-
-* Checks `bundle` property for presence, and returns it, if it is specified.
-* Checks if `io.bundle.defaultBundle` is a function.
-  * If it is, calls it with `options` and returns its result.
-  * Otherwise returns its value.
-
-## `io.bundle.inspect()`
-
-This property defines a function that takes `options` and returns a promise or `null`. The former means that a request was handled externally.
-The latter means that a request was not handled, and we can proceed with a standard handling.
-
-This function is called only for bundleable requests.
-
-By default it returns `null`.
-
-## `io.bundle.prefix`
-
-This property is related to cache. It defines what string prefix to use when creating a cache key. Default: `'io-'`.
-
-## `io.bundle.makeKey()`
-
-This property is related to cache. It defines a function that takes `options` and returns a cache key as a string.
-
-The default concatenates `io.bundle.prefix` value with a method name, dash, and a url.
-
-For example, when requesting `http://example.com/` with GET, it will produce a following cache key: `'io-GET-http://example.com/'`.
-
-**Important**: a cache key used internally for map an I/O request to other internal structures. It is not restricted to be used for cache only.
-
-## `io.bundle.makeStorageCache()`
-
-This property is related to cache. It defines a helper function to create a cache object based on
-[Web Storage API](https://developer.mozilla.org/en-US/docs/Web/API/Web_Storage_API): either
-[`sessionStorage`](https://developer.mozilla.org/en-US/docs/Web/API/Window/sessionStorage) or
-[`localStorage`](https://developer.mozilla.org/en-US/docs/Web/API/Window/localStorage).
-
-It takes a string (either `'sessiobStorage'` or `'localStorage'`), and return a conformant cache object (see `io.bundle.cache` for more details).
-
-## `io.bundle.cache`
-
-This property is related to cache. It defines an object to use when caching requests. The object should provide follwoing methods:
-
-* `retrieve(key)` &mdash; retrieves a value as string by a string key.
-* `store(key, data)` &mdash; stores (overrides, if required) a string value by a string key.
-* `remove(key)` &mdash; removes an item from cache by a string key.
-* `clear()` &mdash; clears the whole cache.
-
-By default it is an object created by calling `io.bundle.makeStorageCache('sessionStorage')`.
-
-## `io.bundle.remove()`
-
-This property is related to cache. It defines a procedure to remove a result of an I/O request. Its only argument is `options`.
-
-By default it performs following actions:
-
-* Transforms `options` to an object, if necessary.
-* Transforms `options` with `io.processOptions()`.
-* Creates a key using `io.bundle.makeKey()`.
-* Removes a result by calling `io.bundle.cache.remove()`.
-
-## `io.bundle.url`
-
-This property is related to bundling. It defines a URL where to send bundles. Default: `'/bundle'`.
-
-## `io.bundle.minSize`
-
-This property is related to bundling. It defines a minimal bundle size as a number. Any bundle less than this number will be disassembled, and all requests will be issued individually as is. Default: 2.
-
-The default value bundles 2 requests and more together, but sends individual requests as is. If we want to send all requests as bundles, we can set it to 1.
-
-## `io.bundle.maxSize`
-
-This property is related to bundling. It defines a maximal bundle size as a number. If we have more requests, they will be sent out in different bundles
-up to the maximal size. Default: 20.
-
-Why do we need an upper limit on bundles? A server-side implementation of a bundler implements an upper limit for security considerations:
-even if we can verify a source of bundles, having no limit, or very high limit, opens us to a [DOS attack](https://en.wikipedia.org/wiki/Denial-of-service_attack).
-While DOS is possible with regular requests, and we know how to handle those, a bundler can serve as a multiplier, and requires a special care
-like putting an upper limit on a bundle.
-
-Keep in mind that `io.bundle.maxSize` should correspond to an actual restriction on a server side. While we can send bigger bundles, they will be rejected by a server, and we don't want that.
-
 ## `io.bundle.start()`
 
 This property is related to bundling. It starts collecting a bundle: all eligible requests will be queued until `io.bundle.commit()` is called.
@@ -251,6 +112,28 @@ If it is 0, no time-based bundle collection takes place. Any other value causes 
 
 In many cases we want to collect requests made during a current thread. If this is a case, consider issuing `io.bundle.start()` and `io.bundle.commit()` with
 `heya-defer` facilities.
+
+## `io.bundle.url`
+
+This property is related to bundling. It defines a URL where to send bundles. Default: `'/bundle'`.
+
+## `io.bundle.minSize`
+
+This property is related to bundling. It defines a minimal bundle size as a number. Any bundle less than this number will be disassembled, and all requests will be issued individually as is. Default: 2.
+
+The default value bundles 2 requests and more together, but sends individual requests as is. If we want to send all requests as bundles, we can set it to 1.
+
+## `io.bundle.maxSize`
+
+This property is related to bundling. It defines a maximal bundle size as a number. If we have more requests, they will be sent out in different bundles
+up to the maximal size. Default: 20.
+
+Why do we need an upper limit on bundles? A server-side implementation of a bundler implements an upper limit for security considerations:
+even if we can verify a source of bundles, having no limit, or very high limit, opens us to a [DOS attack](https://en.wikipedia.org/wiki/Denial-of-service_attack).
+While DOS is possible with regular requests, and we know how to handle those, a bundler can serve as a multiplier, and requires a special care
+like putting an upper limit on a bundle.
+
+Keep in mind that `io.bundle.maxSize` should correspond to an actual restriction on a server side. While we can send bigger bundles, they will be rejected by a server, and we don't want that.
 
 ## `io.bundle.detect()`
 
