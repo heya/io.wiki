@@ -8,3 +8,5 @@ io.cache.storage = io.cache.makeStorage('localStorage');
 // activate the package
 io.cache.attach();
 ```
+
+See [How to include](How-to-include) for more details.
