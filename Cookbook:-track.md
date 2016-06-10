@@ -5,6 +5,8 @@ In order to use `io.track` make sure that it is enabled:
 io.track.attach();
 ```
 
+See [How to include](How-to-include) for more details.
+
 # Register an interest
 
 We can register an interest in an I/O request without initiating it:
