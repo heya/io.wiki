@@ -9,7 +9,7 @@ It has three main purposes:
 
 1. Provide a convenient flexible helper to code I/O requests.
 2. Provide a way to customize an I/O handling to account for peculiarities of a given server environment including URL rewriting, handling custom error envelopes, implementing application-specific retries, and so on.
-3. Provide a solid foundation to orchestrate I/O (see `bundle`).
+3. Provide a solid foundation to orchestrate I/O (see [bundle](bundle)).
 
 As such the following simple API is provided:
 
@@ -26,7 +26,7 @@ All of them are built on top of:
 
 `io` exposes various parameters to customize its behavior including join points suitable for [AOP](https://en.wikipedia.org/wiki/Aspect-oriented_programming) and functional replacement techniques.
 
-See the [main API](Main-API) for more details.
+See the [main API](Main-API), and [How to include](How-to-include) for more details.
 
 Following simple transports are there as well:
 
@@ -41,7 +41,7 @@ And following services, which work transparently with the above API:
 * [track](track) &mdash; tracks I/O reusing duplicated requests, waiting for a request in flight, instead of issuing another request, and so on.
 * [mock](mock) &mdash; allows to intercept and process I/O requests on client by returning constants or calculated values, redirecting, and so on. A must for writing tests!
 
-Don't forget to look into the cookbooks:
+Don't forget to check out code snippets in the cookbooks:
 
 * [Cookbook: main](./Cookbook:-main)
 * Services:
