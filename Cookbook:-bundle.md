@@ -10,6 +10,8 @@ io.bundle.url = '/custom/bundle'; // URL for a bundler
 io.bundle.attach();
 ```
 
+See [How to include](How-to-include) for more details.
+
 # Time-based bundling
 
 By default bundles are formed within 20ms window. That's probably enough to capture all I/O requests issued on a current execution thread,
