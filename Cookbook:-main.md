@@ -88,6 +88,26 @@ io.get('/url', {a: 1, b: 'x'}).then(function (value) {
 });
 ```
 
+# POST a form
+
+Let's POST a form (may include files, or any other form elements):
+
+```js
+var formElement = document.querySelector('form');
+heya.io.post('/form', new FormData(formElement));
+```
+
+# Use custom headers
+
+```js
+heya.io.get({
+  url:     '/url',
+  headers: {'Accept': 'application/xml', 'X-Token': 123}
+}).then(function (value) {
+  console.log('got:', value);
+});
+```
+
 # Make various REST requests
 
 ```js
@@ -100,7 +120,7 @@ io.patch('/things/7', {age: 14}).then(done);
 io.remove('/things/3').then(done); 
 ```
 
-# Check if present
+# Check if a resource is present
 
 ```js
 io.head('/url', {q: 1}).then(function () {
@@ -139,7 +159,7 @@ io.get({
 });
 ```
 
-# Work with raw XHR
+# Work with raw XHR result
 
 ```js
 io.get({
