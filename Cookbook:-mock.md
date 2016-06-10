@@ -5,6 +5,8 @@ In order to use `io.mock` make sure that it is enabled:
 io.mock.attach();
 ```
 
+See [How to include](How-to-include) for more details.
+
 # Catch requests by an exact URL
 
 ```js 
