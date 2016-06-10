@@ -20,10 +20,13 @@
           domReady: "http://cdnjs.cloudflare.com/ajax/libs/require-domReady/2.0.1/domReady.min"
         }
       });
-      require(["heya-io/io", "heya-async/FastDeferred", "domReady!"], function(io, Deferred){
-        io.Deferred = Deferred; // use custom fast deferred
-        // more code that use io()
-      });
+      require(
+        ["heya-io/io", "heya-async/FastDeferred", "domReady!"],
+        function(io, Deferred){
+          io.Deferred = Deferred; // use custom fast deferred
+          // more code that use io()
+        }
+      );
     </script>
   </head>
   <body>
