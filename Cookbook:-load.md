@@ -1,4 +1,4 @@
-Just including `io.load` activates it.
+Just including `io.load` activates it. See [How to include](How-to-include) for more details.
 
 # Include a JavaScript file
 
