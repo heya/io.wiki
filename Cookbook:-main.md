@@ -34,6 +34,22 @@
 </html>
 ```
 
+The map of AMD modules:
+
+| File name     | Returns    | Defines     | Description            |
+| --------------|------------|-------------|------------------------|
+| `io.js`       | `io`       |             | The main functionality |
+| `jsonp.js`    | `jsonp`    |             | JSON-P transport       |
+| `load.js`     | `load`     |             | `<script>` transport   |
+| `mock.js`     | `io`       | `io.mock`   | Mock service.          |
+| `track.js`    | `io`       | `io.track`  | Track service.         |
+| `cache.js`    | `io`       | `io.cache`  | Cache service.         |
+| `bundle.js`   | `io`       | `io.bundle` | Bundle service.        |
+| `FauxXHR.js`  | `FauxXHR`  |             | Bundle service.        |
+| `scaffold.js` | `scaffold` |             | Bundle service.        |
+| `main.js`     | `io`       |             | Main + cache + bundle  |
+
+
 ## Globals
 
 Using globals is easy too, but require to be careful with dependencies:
@@ -56,6 +72,22 @@ Using globals is easy too, but require to be careful with dependencies:
   </body>
 </html>
 ```
+
+By default, `heya-io` uses `heya.io` global namespace. Mapping of files to globals:
+
+| File name          | Global             | Description            |
+| -------------------|--------------------|------------------------|
+| `dist/io.js`       | `heya.io`          | The main functionality |
+| `dist/jsonp.js`    | `heya.io.jsonp`    | JSON-P transport       |
+| `dist/load.js`     | `heya.io.load`     | `<script>` transport   |
+| `dist/mock.js`     | `heya.io.mock`     | Mock service.          |
+| `dist/track.js`    | `heya.io.track`    | Track service.         |
+| `dist/cache.js`    | `heya.io.cache`    | Cache service.         |
+| `dist/bundle.js`   | `heya.io.bundle`   | Bundle service.        |
+| `dist/FauxXHR.js`  | `heya.io.FauxXHR`  | Bundle service.        |
+| `dist/scaffold.js` | `heya.io.scaffold` | Bundle service.        |
+| `dist/main.js`     | `heya.io`          | Main + cache + bundle  |
+
 
 ### Dependencies
 
