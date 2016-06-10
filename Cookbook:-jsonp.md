@@ -1,4 +1,4 @@
-Just including `io.jsonp` activates it.
+Just including `io.jsonp` activates it. See [How to include](How-to-include) for more details.
 
 # Make a JSON-P call
 
