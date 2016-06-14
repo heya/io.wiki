@@ -84,8 +84,8 @@ By default, `heya-io` uses `heya.io` global namespace. Mapping of files to globa
 | `dist/track.js`    | `heya.io.track`    | Track service.         |
 | `dist/cache.js`    | `heya.io.cache`    | Cache service.         |
 | `dist/bundle.js`   | `heya.io.bundle`   | Bundle service.        |
-| `dist/FauxXHR.js`  | `heya.io.FauxXHR`  | Bundle service.        |
-| `dist/scaffold.js` | `heya.io.scaffold` | Bundle service.        |
+| `dist/FauxXHR.js`  | `heya.io.FauxXHR`  | General utility.       |
+| `dist/scaffold.js` | `heya.io.scaffold` | Service utility.       |
 | `dist/main.js`     | `heya.io`          | Main + cache + bundle  |
 
 
