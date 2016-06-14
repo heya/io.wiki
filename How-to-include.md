@@ -46,10 +46,9 @@ The map of AMD modules:
 | `track.js`    | `io`       | `io.track`  | Track service.         |
 | `cache.js`    | `io`       | `io.cache`  | Cache service.         |
 | `bundle.js`   | `io`       | `io.bundle` | Bundle service.        |
-| `FauxXHR.js`  | `FauxXHR`  |             | Bundle service.        |
-| `scaffold.js` | `scaffold` |             | Bundle service.        |
+| `FauxXHR.js`  | `FauxXHR`  |             | General utility.       |
+| `scaffold.js` | `scaffold` |             | Service utility.       |
 | `main.js`     | `io`       |             | Main + cache + bundle  |
-
 
 ## Globals
 
