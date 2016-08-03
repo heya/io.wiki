@@ -25,7 +25,7 @@ var req = io.get({
 ```js
 var req = io.get({
   url: 'abc',
-  bust: 'xyz'
+  bust: true
 }, {a: 1});
 // generates following url: abc?a=1&io-bust=1470185125354-507943
 ```
