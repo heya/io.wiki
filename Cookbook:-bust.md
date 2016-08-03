@@ -30,7 +30,7 @@ var req = io.get({
 // generates following url: abc?a=1&io-bust=1470185125354-507943
 ```
 
-# Bust `POST`
+# Bust POST
 
 ```js
 var req = io.post({
