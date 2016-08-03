@@ -1,3 +1,5 @@
+Just including `io.bust` activates it. See [How to include](How-to-include) for more details.
+
 # Simple cache-busting
 
 ```js
