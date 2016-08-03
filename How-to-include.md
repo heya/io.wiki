@@ -42,6 +42,7 @@ The map of AMD modules:
 | `io.js`       | `io`       |             | The main functionality |
 | `jsonp.js`    | `jsonp`    |             | JSON-P transport       |
 | `load.js`     | `load`     |             | `<script>` transport   |
+| `bust.js`     | `io`       |             | Cache-busting helper.  |
 | `mock.js`     | `io`       | `io.mock`   | Mock service.          |
 | `track.js`    | `io`       | `io.track`  | Track service.         |
 | `cache.js`    | `io`       | `io.cache`  | Cache service.         |
@@ -80,6 +81,7 @@ By default, `heya-io` uses `heya.io` global namespace. Mapping of files to globa
 | `dist/io.js`       | `heya.io`          | The main functionality |
 | `dist/jsonp.js`    | `heya.io.jsonp`    | JSON-P transport       |
 | `dist/load.js`     | `heya.io.load`     | `<script>` transport   |
+| `dist/bust.js`     | `heya.io`          | Cache-busting helper.  |
 | `dist/mock.js`     | `heya.io.mock`     | Mock service.          |
 | `dist/track.js`    | `heya.io.track`    | Track service.         |
 | `dist/cache.js`    | `heya.io.cache`    | Cache service.         |
@@ -98,6 +100,7 @@ Implicitly `io` does not depend on any other package. Following internal depende
 * `scaffold.js` &mdash; no dependencies
 * `jsonp.js` &mdash; `io.js`
 * `load.js` &mdash; `io.js`
+* `bust.js` &mdash; `io.js`
 * `track.js` &mdash; `io.js`, `scaffold.js`
 * `cache.js` &mdash; `io.js`, `scaffold.js`, `FauxXHR.js`
 * `bundle.js` &mdash; `io.js`, `scaffold.js`, `track.js`, `FauxXHR.js`
