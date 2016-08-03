@@ -4,6 +4,8 @@
 
 `bust` doesn't provide an elaborate API. Instead it updates `io` to include this functionality. Two helper properties, and one `options` property, are defined.
 
+In order to use, it should be included. No other activation is required.
+
 ## `options.bust`
 
 This property allows to opt in a cache busting. If it is truthy, its value is interpreted like that:
