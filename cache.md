@@ -4,6 +4,8 @@
 
 If `options` object has a Boolean property `cache`, it tells the cache service to process or ignore a request. Otherwise a default algorithm is used described in [Service](Service) documentation.
 
+If `options` object has a property `bust` (see [bust](bust)), and it is truthy, it ignores the value of `cache` assuming that this request should not be cached.
+
 When `cache` retrieves an information, it constructs a fake XHR object, which mimics the real `XMLHttpRequest`. In most cases there is no difference for an application which one is used.
 
 # Exposed properties
