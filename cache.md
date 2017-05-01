@@ -23,7 +23,7 @@ This function stores a result for an I/O request described by `options`. The `re
 
 This function removes a cached object, which corresponds to `options`.
 
-## `io.cache.saveByKey(options, result)`
+## `io.cache.saveByKey(key, result)`
 
 This function is similar to `io.cache.save()`, but uses a unique key instead of `options`. It is used to implement `io.cache.save()`, and exposed mostly for efficiency.
 
