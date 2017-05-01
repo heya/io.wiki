@@ -84,7 +84,7 @@ io.get('/url').then(function (value) {
 ```js
 io.get({
   url: '/url',
-  returnXML: true
+  returnXHR: true
 }).then(function (xhr) {
   console.log('Content-Type:', xhr.getResponseHeader('Content-Type'));
 });
@@ -95,7 +95,7 @@ io.get({
 ```js
 io.get({
   url: '/url',
-  returnXML: true
+  returnXHR: true
 }).then(function (xhr) {
   console.log('Status:', xhr.status, ' ', xhr.statusText);
   if (xhr.responseType === 'json') {
