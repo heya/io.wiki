@@ -16,7 +16,7 @@ io.mock('/url', function () {
 
 // ...
 
-io.gwt('/url').then(function (value) {
+io.get('/url').then(function (value) {
   // gets our mocked value
 });
 
