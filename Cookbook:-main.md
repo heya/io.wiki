@@ -25,13 +25,13 @@ Let's POST a form (may include files, or any other form elements):
 
 ```js
 var formElement = document.querySelector('form');
-heya.io.post('/form', new FormData(formElement));
+io.post('/form', new FormData(formElement));
 ```
 
 # Use custom headers
 
 ```js
-heya.io.get({
+io.get({
   url:     '/url',
   headers: {'Accept': 'application/xml', 'X-Token': 123}
 }).then(function (value) {
