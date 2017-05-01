@@ -1,6 +1,7 @@
 In order to use `io.bundle` make sure that it is enabled:
 
 ```js
+// optional:
 // set custom properties (can be done at any time)
 io.bundle.waitTime = 30; // ms
 io.bundle.url = '/custom/bundle'; // URL for a bundler
