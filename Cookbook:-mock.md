@@ -34,11 +34,11 @@ io.mock('/url*', function () {
 
 // ...
 
-io.mock('/url').then function (value) {
+io.get('/url').then(function (value) {
   // gets our mocked value
 });
 
-io.mock('/url/a').then function (value) {
+io.get('/url/a').then(function (value) {
   // gets our mocked value
 });
 ```
