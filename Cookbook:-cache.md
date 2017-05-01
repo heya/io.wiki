@@ -1,6 +1,7 @@
 In order to use `io.cache` make sure that it is enabled:
 
 ```js
+// optional:
 // set custom properties (can be done at any time)
 io.cache.storage = io.cache.makeStorage('localStorage');
 // defaults are sane, so you are unlikely to modify anything
