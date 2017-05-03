@@ -216,6 +216,6 @@ The code will be similar to the previous pre-fetch case.
 </html>
 ```
 
-As you can see the code is quite similar, but we use GET without any payload. We still need to register options (URLs) our code may to issue immediately.
+As you can see the code is quite similar, but we use GET without any payload. We still need to register options (URLs) our code may issue immediately.
 
 The code snippet in `our.js` will be the same.
