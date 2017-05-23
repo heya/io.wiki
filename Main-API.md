@@ -278,6 +278,17 @@ It takes an I/O request's options, and returns an object with three properties:
 
 Calculating this triplet is more efficient than calling individual functions. To improve performance, it is calculated only once per request. While `io.buildUrl()` is used directly, other properties are calculated inline using similar algorithms.
 
+## `io.xhrTransport(options, prep)`
+
+The implementation of XHR-based transport to process HTTP verbs. It returns a promise, and takes following parameters:
+
+* `options` &mdash; an `options` object, which describes an I/O request.
+* `prep` &mdash; an optional helper object made by `io.prepareRequest()`.
+
+## `io.defaultTransport`
+
+The current transport used to process HTTP verbs. Default: `io.xhrTransport`.
+
 ## `io.transports`
 
 It is a dictionary object for transports. Its keys correspond to transport names, while values are transport handling functions. See [Transport](Transport) for more details.
