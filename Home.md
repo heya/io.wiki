@@ -1,7 +1,7 @@
 # I/O
 
 `io` is used on browser to communicate with servers. It is a thin wrapper over
-[XMLHttpRequest](https://developer.mozilla.org/en-US/docs/Web/API/XMLHttpRequest) AKA **XHR**
+[XMLHttpRequest](https://developer.mozilla.org/en-US/docs/Web/API/XMLHttpRequest) AKA **XHR**, and [fetch()](https://developer.mozilla.org/en-US/docs/Web/API/Fetch_API),
 based on promises (special fast implementation of promises is provided with [heya-async](https://github.com/heya/async)).
 With its modular design it can use other transports ([JSON-P](http://json-p.org/) and `<script>` come included), and I/O orchestration services (an application-level cache, a bundle service, and track for I/O requests), as well as flexible I/O mocking facilities.
 
@@ -41,6 +41,7 @@ Following simple transports are there as well:
 
 * [jsonp](jsonp) &mdash; make a JSON-P call.
 * [load](load) &mdash; include a Javascript with `<script>`.
+* [fetch](fetch) &mdash; use `fetch()` to handle HTTP calls.
 
 Don't forget to check out code snippets in the cookbooks:
 
@@ -54,3 +55,4 @@ Don't forget to check out code snippets in the cookbooks:
 * Transports:
   * [Cookbook: jsonp](./Cookbook:-jsonp)
   * [Cookbook: load](./Cookbook:-load)
+  * [Cookbook: fetch](./Cookbook:-fetch)
