@@ -9,3 +9,16 @@ io.fetch.detach();
 ```
 
 See [How to include](How-to-include) for more details.
+
+# Set fetch defaults
+
+```js
+io.get({
+  url: '/url',
+  fetchMode: 'no-cors',
+  fetchCredentials: 'omit',
+  fetchReferrerPolicy: ''
+}).then(function (value) {
+  console.log('Got:', value);
+});
+```
