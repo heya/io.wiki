@@ -1,8 +1,10 @@
-Transports are I/O request handlers, which may use different physical means to perform their tasks. `io` uses an XHR as a default transport, ad comes bundled with [jsonp](jsonp) and [load](load) custom transports.
+Transports are I/O request handlers, which may use different physical means to perform their tasks. `io` uses an XHR as a default transport, which handles HTTP requests. An alternative [fetch](fetch)-based transport can be used as well.
 
-Transports are registered in `io.transports` (see the [main API](Main-API)), and represented by a single function (compare with [Service](Service) callback function).
+Additionally `io` comes bundled with [jsonp](jsonp) and [load](load) custom transports.
 
-A transport to use is indicated by `transport` property of `options` object.
+The current default transport is saved in `io.defaultTransport`. Custom transports are registered in `io.transports`, and represented by a single function (compare with [Service](Service) callback function). See the [main API](Main-API) for more details.
+
+A custom transport to use is indicated by `transport` property of `options` object.
 
 # Transport callback
 
@@ -15,7 +17,7 @@ It should return a promise.
 
 # Example
 
-Let's construct a fake transport, which always returns a constant:
+Let's construct a fake custom transport, which always returns a constant:
 
 ```js
 define(['heya-io/io'], function (io) {
