@@ -43,6 +43,10 @@ Following simple transports are there as well:
 * [load](load) &mdash; include a Javascript with `<script>`.
 * [fetch](fetch) &mdash; use `fetch()` to handle HTTP calls.
 
+Useful utilities:
+
+* [url](url) &mdash; forms a URL, while sanitizing parameters.
+
 Don't forget to check out code snippets in the cookbooks:
 
 * [Cookbook: main](./Cookbook:-main)
