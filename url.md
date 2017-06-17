@@ -1,4 +1,6 @@
-`url()` is a function to use with [tagged template literals](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Template_literals) (an ES6 feature). It helps to form a URL properly sanitizing parameters.
+`io()` sanitizes queries automatically, both keys and values. But sometimes our URLs may contain variable parameters inline, like that: `'/api/clients/11'` or `'/api/v1/users/Bob%20Smith'`.
+
+`url()` is a function to use with [tagged template literals](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Template_literals) (an ES6 feature). It helps to form a URL by properly sanitizing parameters.
 
 # The main API
 
