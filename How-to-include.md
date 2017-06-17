@@ -51,6 +51,7 @@ The map of AMD modules:
 | `FauxXHR.js`  | `FauxXHR`  |             | General utility.       |
 | `scaffold.js` | `scaffold` |             | Service utility.       |
 | `main.js`     | `io`       |             | Main + cache + bundle  |
+| `url.js`      | `url`      |             | `url` tagged literals  |
 
 ## Globals
 
@@ -91,7 +92,7 @@ By default, `heya-io` uses `heya.io` global namespace. Mapping of files to globa
 | `dist/FauxXHR.js`  | `heya.io.FauxXHR`  | General utility.       |
 | `dist/scaffold.js` | `heya.io.scaffold` | Service utility.       |
 | `dist/main.js`     | `heya.io`          | Main + cache + bundle  |
-
+| `dist/url.js`      | `heya.io.url`      | `url` tagged literals  |
 
 ### Dependencies
 
@@ -108,3 +109,4 @@ Implicitly `io` does not depend on any other package. Following internal depende
 * `cache.js` &mdash; `io.js`, `scaffold.js`, `FauxXHR.js`
 * `bundle.js` &mdash; `io.js`, `scaffold.js`, `track.js`, `FauxXHR.js`
 * `mock.js` &mdash; `io.js`, `scaffold.js`, `FauxXHR.js`
+* `url.js` &mdash; no dependencies.
