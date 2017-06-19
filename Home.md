@@ -17,8 +17,9 @@ As such the following simple API is provided:
 * `io.post()` &mdash; make a POST call.
 * `io.put()` &mdash; make a PUT call.
 * `io.patch()` &mdash; make a PATCH call.
-* `io.remove()`  and `io['delete']()` &mdash; make a DELETE call.
+* `io.remove()`, `io.del()`  and `io['delete']()` &mdash; make a DELETE call.
 * `io.head()` &mdash; make a HEAD call.
+* `io.options()` &mdash; make an OPTIONS call.
 
 All of them are built on top of:
 
