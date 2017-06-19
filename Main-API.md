@@ -129,8 +129,15 @@ The returned value is a promise (see `io()` for details).
 
 ## `io['delete'](url|options, data)`
 
-The other way to initiate a DELETE request is to call `io['delete']()`, which is less convenient than calling `io.remove()`,
-because `delete` is a reserved word in JavaScript (not a problem nowadays). `io.remove()` is an alias of this function.
+The other way to initiate a DELETE request is to call `io['delete']()`, which is less convenient than calling `io.remove()`, because `delete` is a reserved word in JavaScript (not a problem nowadays). `io.remove()` is an alias of this function.
+
+## `io.del(url|options, [data])`
+
+Yet another alias of `io.delete()`.
+
+## `io.options(url|options, [query])`
+
+`io.options()` initiates an OPTIONS request, and as such it returns no data. Otherwise it is identical to `io.get()`.
 
 # Exposed properties
 
