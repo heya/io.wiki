@@ -231,9 +231,12 @@ Any other value is returned as is.
 
 This function is the first in the promise's `then`-chain. It performs following actions:
 
-* If `status` is not in 2XX range, it returns a rejected promise with a valie of `io.BadStatus`. That object will have all those three properties mentioned above.
+* If `status` is not in 2XX range, it returns a rejected promise with a value of `io.BadStatus`. That object will have all those three properties mentioned above.
+* If `options.returnXHR` was set, the XHR object will be returned.
+* If the response had no body, `undefined` will be returned.
 * If `responseType` was set, it will return `response` of an XHR object.
-* If `responseXML` of an XHR is set, it will be returned.
+* Runs custom MIME processors sequentially (see `io.mimeProcessors` below).
+* If `responseXML` is set, its value will be returned.
 * If the returned `Content-Type` is `application/json`, the received string will be parsed as a JSON object, which will be subsequently returned.
 * Otherwise `responseText` of an XHR will be returned.
 
@@ -267,6 +270,7 @@ The default implementation performs following actions:
 
 * Checks headers for `Accept` header. If it is not set, sets it to `application/json`.
 * Checks the method. If it is GET or missing (GET is assumed), returns `null` meaning "no payload".
+* Runs custom data processors sequentially (see `io.dataProcessors` below).
 * If `data` is of following types: `FormData`, `ArrayBuffer`, `Blob`, or `Document`, it returns `data` as is.
 * Checks headers for `Content-Type`.
   * If it is `application/json`, `data` is assumed to be JSON, it is stringified and returned.
@@ -284,6 +288,25 @@ It takes an I/O request's options, and returns an object with three properties:
 * `data` &mdash; a data payload object, or `null` depending on what we need to send with a request.
 
 Calculating this triplet is more efficient than calling individual functions. To improve performance, it is calculated only once per request. While `io.buildUrl()` is used directly, other properties are calculated inline using similar algorithms.
+
+## `io.dataProcessors`
+
+This is an array (initially empty). Each even element is a constructor, which is used by `instanceof` operator to match `data` instance. If it is matched, then the corresponding odd element is a function with the same signature as `io.processData()` described above. It returns a new data object using `xhr`, `options`, and `data` as inputs. It can explore and set headers kept by `xhr`.
+
+## `io.mimeProcessors`
+
+This is an array (initially empty). Each even element can be one of this:
+
+* String to match MIME types with `===`.
+* Regular expression object to match MIME types with `RegExp.test()`.
+* Function, which takes the MIME type as a string, and returns a truthy value, if there is a match, and a falsy value otherwise.
+
+If it is matched, then the corresponding odd element is a function that takes two parameters:
+
+* `xhr` is an underlying XHR object to process.
+* `contentType` is a MIME type as string.
+
+If the function returns a non-`undefined` value, it will be ultimately returned to the user code as a result of I/O. Otherwise, the default processing continues, but no other MIME processors is going to be tried.
 
 ## `io.xhrTransport(options, prep)`
 
