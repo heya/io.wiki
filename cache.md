@@ -27,6 +27,10 @@ This function removes a cached object, which corresponds to `options`.
 
 *(As of 1.3.0)* If `options` is a regular expression object, it will be applied to all cached resources, which URL satisfies the regular expression. For example, `/^https/` will delete all cached resources starting with `'https'` like `'https:/example.com/'`, but not `'/https'` nor `'/abc?q=https'`.
 
+When attempting to remove an entry keep in mind that a URL is used as it is supplied to `io` without a normalization usually done by a browser. For example, if you didn't supply a domain name, a browser will resolve it to use the current domain, but `io` will use the URL without changes.
+
+Another important point is that otherwise the URL will be sanitized, all prohibited characters will be properly [encoded](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/encodeURIComponent) and a query is sanitized and appended as well (if there is one).
+
 ## `io.cache.saveByKey(key, result)`
 
 This function is similar to `io.cache.save()`, but uses a unique key instead of `options`. It is used to implement `io.cache.save()`, and exposed mostly for efficiency.
