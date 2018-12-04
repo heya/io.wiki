@@ -23,6 +23,10 @@ This function stores a result for an I/O request described by `options`. The `re
 
 This function removes a cached object, which corresponds to `options`.
 
+If `options` is a string, which ends with `'*'`, it is assumed to be a wildcard and all cached resources with a URL prefixed by `options` (sans `'*'`). For example, `'/abc*'` will delete cached resources for `'/abc'`, `'/abc?q=x'`, `'/abc/xyz'`, and `'/abcd'`.
+
+If `options` is a regular expression object, it will be applied to all cached resources, which URL satisfies the regular expression. For example, `/^https/` will delete all cached resources starting with `'https'` like `'https:/example.com/'`, but not `'/https'` nor `'/abc?q=https'`.
+
 ## `io.cache.saveByKey(key, result)`
 
 This function is similar to `io.cache.save()`, but uses a unique key instead of `options`. It is used to implement `io.cache.save()`, and exposed mostly for efficiency.
