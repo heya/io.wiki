@@ -31,6 +31,8 @@ When attempting to remove an entry keep in mind that a URL is used as it is supp
 
 Another important point is that otherwise the URL will be sanitized, all prohibited characters will be properly [encoded](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/encodeURIComponent) and a query is sanitized and appended as well (if there is one).
 
+Generally only GET requests are cached, but potentially it is possible to override it. Nevertheless, both the wildcard and the regular expression options ignore a verb when matching cache items.
+
 ## `io.cache.saveByKey(key, result)`
 
 This function is similar to `io.cache.save()`, but uses a unique key instead of `options`. It is used to implement `io.cache.save()`, and exposed mostly for efficiency.
