@@ -7,6 +7,29 @@ io.mock.attach();
 
 See [How to include](How-to-include) for more details.
 
+# Return a constant value
+
+```js
+io.mock('/url', function () {
+  return 42;
+});
+
+// ...
+
+io.get('/url').then(function (value) {
+  console.log('Got:', value);
+});
+// prints: Got: 42
+```
+
+# Redirect
+
+```js
+io.mock('/a', function () {
+  return io.get('/b');
+});
+```
+
 # Catch requests by an exact URL
 
 ```js 
@@ -43,27 +66,55 @@ io.get('/url/a').then(function (value) {
 });
 ```
 
-# Return a constant value
+# Catch requests by a regular expression
 
-```js
-io.mock('/url', function () {
-  return 42;
+```js 
+io.mock(/^\/url/, function () {
+  // return something
 });
 
 // ...
 
 io.get('/url').then(function (value) {
-  console.log('Got:', value);
+  // gets our mocked value
 });
-// prints: Got: 42
+
+io.get('/url/a').then(function (value) {
+  // gets our mocked value
+});
 ```
 
-# Redirect
+# Catch requests by a matcher function
 
 ```js
-io.mock('/a', function () {
-  return io.get('/b');
+const matcher = options =>
+  options.method !== 'GET' &&
+  /\/url\//i.test(options.url);
+
+io.mock(matcher, function () {
+  // return something
 });
+
+// ...
+
+io.get('/url').then(function (value) {
+  // gets our mocked value
+});
+
+io.get('/url/a').then(function (value) {
+  // gets our mocked value
+});
+```
+
+# Remove a mock
+
+In this example, we will removed mocks set up earlier:
+
+```js
+io.mock('/url');
+io.mock('/url*');
+io.mock(/^\/url/);
+io.mock(matcher);
 ```
 
 # Introduce delay
