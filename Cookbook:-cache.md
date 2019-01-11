@@ -54,7 +54,7 @@ io.cache.remove('/abc?*');
 var req = io.get('/abc', {q: 1}); // from server
 ```
 
-Note: `io.cache.remove('/abc*') will remove all following cached entries:
+Note: `io.cache.remove('/abc*')` will remove all following cached entries:
 
 * `'/abc'`
 * `'/abc?q=1'`
