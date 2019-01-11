@@ -2,13 +2,22 @@
 
 # Logic
 
-If `options` object has a Boolean property `mock`, it tells the track service to process or ignore a request. Otherwise a default algorithm is used described in [Service](Service) documentation.
+If `options` object has a Boolean property `mock`, it tells the track service to process or ignore a request. Otherwise, a default algorithm is used described in [Service](Service) documentation.
 
 # `io.mock(url, callback)`
 
-This procedure associates a callback with a URL. If a URL ends with `'*'`, it assumes to be a prefix (without a star character), otherwise an exact match is assumed.
+This procedure associates a callback with a URL.
 
-`callback` takes the same parameters as [Service](Service). It can return a full-blown XHR object &mdash; useful to simulate headers, and server errors &mdash; see `io.mock.makeXHR()` below for details, or a promise, or an actual value.
+The first parameter `url` can be:
+
+* a string: if a URL ends with `'*'`, it assumes to be a prefix (without a star character), otherwise, an exact match is assumed.
+* a regular expression: it runs with [test()](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/RegExp/test) method. If it matches and `test()` returns `true`, its `callback` will be called and no more attempts to match a request will be made.
+* a function: it is called with the same parameters as [Service](Service). If it returns a truthy value, its `callback` will be called and no more attempts to match a request will be made.
+
+The second parameter `callback can be:
+
+* a function that takes the same parameters as [Service](Service). It can return a full-blown XHR object &mdash; useful to simulate headers, and server errors &mdash; see `io.mock.makeXHR()` below for details, or a promise, or an actual value.
+* a falsy value. In this case, the corresponding mock will be unregistered.
 
 See the [Cookbook: mock](./Cookbook:-mock) for ideas.
 
@@ -39,8 +48,26 @@ A sorted array of objects with two properties:
 
 Items are sorted in the reversed order or prefix length. Prefixes of the same length are sorted alphabetically.
 
+## `io.mock.regexp`
+
+An array of objects with two properties:
+
+* `url` &mdash; a regular expression to match a URL.
+* `callback` &mdash; a function to call, when we have a match.
+
+Items are stored on the first-come-first-served basis. The first matching entry always wins. Attempts to add the same regular expression several times will replace the current `callback`.
+
+## `io.mock.match`
+
+An array of objects with two properties:
+
+* `url` &mdash; a function to match a URL.
+* `callback` &mdash; a function to call, when we have a match.
+
+Items are stored on the first-come-first-served basis. The first matching entry always wins. Attempts to add the same regular expression several times will replace the current `callback`.
+
 ## Standard service properties
 
 See [Service](Service) documentation for more details.
 
-`io.mock` redefines a property `theDefault` setting it to `true`. It makes all I/O requests suitable for the service,  unless expressly prohibited by setting `options.mock` to `false`.
+`io.mock` redefines a property `theDefault` setting it to `true`. It makes all I/O requests suitable for the service unless expressly prohibited by setting `options.mock` to `false`.
