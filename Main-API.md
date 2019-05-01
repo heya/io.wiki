@@ -354,7 +354,7 @@ This is the main function that processes an I/O request. Its parameters:
 
 * `options` &mdash; an `options` object, which describes an I/O request.
 * `prep` &mdash; an optional helper object made by `io.prepareRequest()`. It will be recreated from `options`, if not specified.
-* `level` &mdash` an optional index number, which is used to start checking services. If not specified, the services will be checked starting with the highest priority one. It is used by services to skip part of services, which already refused to accept this request.
+* `level` &mdash; an optional index number, which is used to start checking services. If not specified, the services will be checked starting with the highest priority one. It is used by services to skip part of services, which already refused to accept this request.
 
 The function returns a promise.
 
