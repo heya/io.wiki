@@ -2,11 +2,11 @@ Services are pluggable components responsible for I/O orchestration usually in a
 
 # Service helper
 
-A helper function is defined in `scaffold.js` file, which takes following arguments:
+A helper function is defined in `scaffold.js` file, which takes the following arguments:
 
 * `io` &mdash; `io` object itself.
 * `name` &mdash; a unique service name as a string.
-* `priority` &mdash` a priority number, usually between 0 and 100. Services with higher priorities have a precedence when inspecting an I/O request.
+* `priority` &mdash; a priority number, usually between 0 and 100. Services with higher priorities have precedence when inspecting an I/O request.
 * `callback` &mdash; a callback function, which defines a service. It is described below in details.
 
 The helper function returns `io` object.
@@ -57,7 +57,7 @@ A service callback is a function, which takes three parameters:
 * `prep` &mdash; a helper object made with `io.prepareRequest()` (see the [main API](Main-API)).
 * `level` &mdash; an index of a service object in `io` stack. Used to bypass already processed services. Typical use to call `io.request` with the same parameters, but decreasing `level` by one.
 
-It should return a promise, if an I/O request is successfully processed, or a false value, if skipped. In the latter case `io` will continue going over services down to individual transports.
+It should return a promise if an I/O request is successfully processed, or false value, if skipped. In the latter case, `io` will continue going over services down to individual transports.
 
 # Example
 
