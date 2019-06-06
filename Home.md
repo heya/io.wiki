@@ -51,6 +51,8 @@ Useful utilities:
 Don't forget to check out code snippets in the cookbooks:
 
 * [Cookbook: main](./Cookbook:-main)
+  * [Cookbook: manipulate requests](./Cookbook:-manipulate-requests)
+  * [Cookbook: manipulate responses](./Cookbook:-manipulate-responses)
 * Services:
   * [Cookbook: bundle](./Cookbook:-bundle)
   * [Cookbook: cache](./Cookbook:-cache)
