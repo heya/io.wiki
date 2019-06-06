@@ -26,6 +26,14 @@ The next batch of properties is directly related to an underlying [XHR request](
 * `withCredentials` is a Boolean [flag for cross-origin requests](https://developer.mozilla.org/en-US/docs/Web/API/XMLHttpRequest/withCredentials). Default: not set.
 * `mime` is a string used to [override a returned MIME type](https://developer.mozilla.org/en-US/docs/Web/API/XMLHttpRequest#overrideMimeType())
   in `Content-Type` response header. Default: not set.
+* `onProgress()` is a function callback, which could be called to inform about progress. Warning: not all implementations support progress reports. The callback can be called with an object, which has the following properties:
+  * `xhr` is the underlying XHR object or its reasonable approximation.
+  * `options` is an object used to initiate the I/O request.
+  * `event` is a native event object corresponding to the progress update.
+  * `lengthComputable` is a boolean flag. If it is falsy the I/O request is indeterminable. Otherwise, we have a total.
+  * `loaded` is a number that represents a processed part of the request.
+  * `total` is a number that represents all data of the request.
+  * `upload` is a boolean flag. It is truthy if it is a report on upload and falsy on download.
 
 The next batch of properties used to replace default processing of received response:
 
