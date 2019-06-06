@@ -138,3 +138,11 @@ async.par(
   });
 });
 ```
+
+Using `Promise.all()`:
+
+```js
+Promise.all([io.get('/url', {q: 1}), io.get('/url', {q: 2})]).then(values => {
+  values.forEach((value, index) => console.log('Request #' + index ':', value));
+}).catch(error => console.log('Some request has failed: ', error));
+```
