@@ -12,8 +12,8 @@ const redirects = {
 };
 const redirectSources = Object.keys(redirects);
 
-const prevProcessOptions = heya.io.processOptions;
-heya.io.processOptions = options => {
+const prevProcessOptions = io.processOptions;
+io.processOptions = options => {
   options = prevProcessOptions(options);
 
   for (let i = 0; i < redirectSources.length; ++i) {
@@ -33,9 +33,9 @@ heya.io.processOptions = options => {
 Now we can access our hosts in different environments:
 
 ```js
-const thing = await heya.io.get('$api/things/1');
-await heya.io.patch(`$assets/${thing.assetId}`, {text: 'a toy'});
-heya.io.cache.remove('$auth/*');
+const thing = await io.get('$api/things/1');
+await io.patch(`$assets/${thing.assetId}`, {text: 'a toy'});
+io.cache.remove('$auth/*');
 ```
 
 # Add authentication headers
@@ -54,8 +54,8 @@ const remoteHosts = [
   'http://localhost:3000/'
 ];
 
-const prevProcessOptions = heya.io.processOptions;
-heya.io.processOptions = options => {
+const prevProcessOptions = io.processOptions;
+io.processOptions = options => {
   options = prevProcessOptions(options);
   if (oauth2Tokens) {
     for (let i = 0; i < remoteHosts.length; ++i) {
