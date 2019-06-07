@@ -34,6 +34,8 @@ The next batch of properties is directly related to an underlying [XHR request](
   * `loaded` is a number that represents a processed part of the request.
   * `total` is a number that represents all data of the request.
   * `upload` is a boolean flag. It is truthy if it is a report on upload and falsy on download.
+* `onDownloadProgress()` is a callback similar to `onProgress()` but it is called only for download progress events.
+* `onUploadProgress()` is a callback similar to `onProgress()` but it is called only for upload progress events.
 
 The next batch of properties used to replace default processing of received response:
 
