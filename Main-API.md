@@ -1,15 +1,15 @@
 # `io()`
 
-`io(url|options)` takes a single argument, which can be a string, or an object. If it is an object, following properties can be processed:
+`io(url|options)` takes a single argument, which can be a string or an object. If it is an object, the following properties can be processed:
 
 * `url` is the only required property. It is a URL of an endpoint we deal with.
 
-The rest of properties are all optional with reasonable defaults:
+The rest of the properties are all optional with reasonable defaults:
 
 * `method` is an [HTTP method](https://tools.ietf.org/html/rfc2616#section-9) (including [PATCH](https://tools.ietf.org/html/rfc5789)) as a string. Default: 'GET'.
 * `query` is a query dictionary (a key/value hash), which is used to form a query part of URL after `'?'`. Values of such dictionary can be strings,
   or arrays of strings to form multiple values with the same key. If URL already contains a query part, it is added as is without checking for duplicates. Default: none.
-* `data` is a data object to send. For GET method it is assumed to be a query object, if `query` is not specified. For all other requests, it is assumed to be a payload.
+* `data` is a data object to send. For GET method it is assumed to be a query object if `query` is not specified. For all other requests, it is assumed to be a payload.
   If `data` is an object of `FormData`, `ArrayBuffer`, `Blob`, or `Document`, it is sent as is. Otherwise, if `Content-Type` is `application/json` or missing,
   `data` is assumed to be a JSON object and stringified. In all other cases it is assumed to be a preformatted value, and send as is. Default: none.
 * `headers` is a dictionary (a key/value hash), which is used to set request headers. Values of such a dictionary can be strings,
@@ -36,25 +36,27 @@ The next batch of properties is directly related to an underlying [XHR request](
   * `upload` is a boolean flag. It is truthy if it is a report on upload and falsy on download.
 * `onDownloadProgress()` is a callback similar to `onProgress()` but it is called only for download progress events.
 * `onUploadProgress()` is a callback similar to `onProgress()` but it is called only for upload progress events.
+* `signal` is an object that can abort an I/O request. It can be a promise (then-able), which aborts a request when resolved, or an interface like [AbortSignal](https://developer.mozilla.org/en-US/docs/Web/API/AbortSignal) with "abort" event.
+  * This feature is modeled after [aborting a fetch](https://developer.mozilla.org/en-US/docs/Web/API/Fetch_API#Aborting_a_fetch). In fact, `signal` property of [AbortController](https://developer.mozilla.org/en-US/docs/Web/API/AbortController) can be used to trigger an abort.
 
 The next batch of properties used to replace default processing of received response:
 
-* `returnXHR` is a Boolean flag. If `true` an XHR object is returned instead of received data. It is useful, if we want to inspect headers, or raw data. Default: `false`.
-* `processSuccess(result)` is a function that receives a result object for processing and returns either a data object, or a rejected promise.
+* `returnXHR` is a Boolean flag. If `true` an XHR object is returned instead of received data. It is useful if we want to inspect headers or raw data. Default: `false`.
+* `processSuccess(result)` is a function that receives a result object for processing and returns either a data object or a rejected promise.
   Default: `io.processSuccess()` (see below for more details).
 
-* `processFailure(error)` is a function that received an error object for processing, and it should return either a data object, or a rejected promise.
+* `processFailure(error)` is a function that received an error object for processing, and it should return either a data object or a rejected promise.
   It will be called when I/O was unsuccessful, or `processSuccess()` returned an error. Default: `io.processFailure()` (see below for more details).
 
-The next batch of properties is used for an advanced processing with plugins:
+The next batch of properties is used for advanced processing with plugins:
 
 * `wait` is a Boolean flag that indicates our interest in this I/O request, but we don't want to initiate it at this point. Requires [track](track) plugin. Default: false.
-* `bundle` is a Boolean flag that allows to bundle this request. Requires [bundle](bundle) plugin.
-* `cache` is a Boolean flag that allows to use cache for this request. Requires [cache](cache) plugin.
-* `track` is a Boolean flag that allows to track this request (required for bundling). Requires [track](track) plugin.
-* `mock` is a Boolean flag that allows to mock this request. Requires [mock](mock) plugin.
+* `bundle` is a Boolean flag that allows bundling this request. Requires [bundle](bundle) plugin.
+* `cache` is a Boolean flag that allows using cache for this request. Requires [cache](cache) plugin.
+* `track` is a Boolean flag that allows tracking this request (required for bundling). Requires [track](track) plugin.
+* `mock` is a Boolean flag that allows mocking this request. Requires [mock](mock) plugin.
 
-See respective plugins for more details on those properties, and their default values.
+See respective plugins for more details on those properties and their default values.
 
 If a string is specified as the only argument of `io()`, it is assumed to be a URL. It will be treated as:
 
@@ -87,9 +89,9 @@ In case of success `io()` tries to return already decoded values from a JSON str
 * If no data is returned (responses with 204 status code, or responses for HEAD requests), an `undefined` is used as a returned value.
 * If `returnXHR` is set, the whole XHR object is returned.
 
-In case of failure `io()` returns an error object (all three types are described below) with following properties:
+In case of failure `io()` returns an error object (all three types are described below) with the following properties:
 
-* `xhr` &mdash; an XHR object as is. Can be `null` if a transport do not use XHR.
+* `xhr` &mdash; an XHR object as is. Can be `null` if transport does not use XHR.
 * `options` &mdash; a request description described above.
 * `event` &mdash; a raw event object, which describes a problem, or `null`, if not used.
 
@@ -111,7 +113,7 @@ The returned value is a promise (see `io()` for details).
 
 ## `io.head(url|options, [query])`
 
-`io.head()` initiates a HEAD request, and as such it returns no data. Otherwise it is identical to `io.get()`.
+`io.head()` initiates a HEAD request, and as such, it returns no data. Otherwise, it is identical to `io.get()`.
 
 ## `io.post(url|options, [data])`
 
@@ -147,7 +149,7 @@ Yet another alias of `io.delete()`.
 
 ## `io.options(url|options, [query])`
 
-`io.options()` initiates an OPTIONS request, and as such it returns no data. Otherwise it is identical to `io.get()`.
+`io.options()` initiates an OPTIONS request, and as such, it returns no data. Otherwise, it is identical to `io.get()`.
 
 # Exposed properties
 
@@ -159,7 +161,7 @@ It is an object constructor used to indicate a result of an I/O request. It take
 
 * `xhr` is an underlying XHR object. It can be `null` in certain cases, e.g., for JSON-P calls.
 * `options` is an original `options` object, which initialized this request.
-* `event` is an event object, which finished the request, and possibly provides more information about the error. It can be `null`.
+* `event` is an event object, which finished the request and possibly provides more information about the error. It can be `null`.
 
 All those arguments are exposed as properties on an object.
 
@@ -168,7 +170,7 @@ All those arguments are exposed as properties on an object.
 
 It is an object constructor based on `io.Result` used to indicate an underlying I/O error.
 
-Objects of this type is used for generic I/O errors, when XHR has failed to start. It is exposed so user can construct its own errors, or use it with `instanceof` operator.
+Objects of this type is used for generic I/O errors when XHR has failed to start. It is exposed so the user can construct its own errors, or use it with `instanceof` operator.
 
 `io.FailedIO` is used as a base class for other `io` errors.
 
@@ -188,7 +190,7 @@ It is a deferred object constructor (see [heya-async wiki](https://github.com/he
 
 It is a deferred object constructor used by `io` to construct promises. Default: `io.FauxDeferred`.
 
-While `io.FauxDeferred` is very compact, it is not always a suitable solution: it is based on `Promise`, which is not always available on modern browsers (see [Can I use Promises?](http://caniuse.com/#feat=promises)). Theoretically `io` can work with any compliant deferred, it was extensively tested with [FastDeferred](https://github.com/heya/async/wiki/async.FastDeferred) and [Deferred](https://github.com/heya/async/wiki/async.Deferred) of [heya-async](https://github.com/heya/async), and can use its extended features: progress callbacks, and cancellation of I/O requests. Import a deferred of your choosing, and assign it to `io.Deferred`.
+While `io.FauxDeferred` is very compact, it is not always a suitable solution: it is based on `Promise`, which is not always available on modern browsers (see [Can I use Promises?](http://caniuse.com/#feat=promises)). Theoretically, `io` can work with any compliant deferred, it was extensively tested with [FastDeferred](https://github.com/heya/async/wiki/async.FastDeferred) and [Deferred](https://github.com/heya/async/wiki/async.Deferred) of [heya-async](https://github.com/heya/async) and can use its extended features: progress callbacks, and cancellation of I/O requests. Import a deferred of your choosing, and assign it to `io.Deferred`.
 
 ## `io.prefix`
 
@@ -200,11 +202,11 @@ This function defines a function that takes `options` and returns a unique key a
 
 The default concatenates `io.prefix` value with a method name, dash, and a url.
 
-For example, when requesting `http://example.com/` with GET, it will produce a following key: `'io-GET-http://example.com/'`.
+For example, when requesting `http://example.com/` with GET, it will produce the following key: `'io-GET-http://example.com/'`.
 
 ## `io.makeQuery(dict)`
 
-This function takes a key/value dictionary object and returns a correctly encoded query string. Values are assumed to be strings, or arrays of strings. The latter are used to form multiple values with the same key.
+This function takes a key/value dictionary object and returns a correctly encoded query string. Values are assumed to be strings or arrays of strings. The latter is used to form multiple values with the same key.
 
 ## `io.buildUrl(options)`
 
@@ -213,7 +215,7 @@ This function takes `options` object and returns a URL string for that I/O reque
 ## `io.processOptions(options)`
 
 This function is called to transform `io()`'s `options`. Before calling this function, if `options` is a string,
-it is assumed to be a URL, and new options object is formed:
+it is assumed to be a URL, and the new options object is formed:
 
 ```js
 {
@@ -225,13 +227,13 @@ It ensures that the argument of `io.processOptions()` is always an object.
 
 The default implementation returns its argument as is.
 
-This function is exposed solely to be replaced, or augmented (AOP-style) by users to accommodate unique requirements.
+This function is exposed solely to be replaced or augmented (AOP-style) by users to accommodate unique requirements.
 
 ## `io.processSuccess(result)`
 
 It is called when I/O itself was successful. It will be called even if a server returned an error. It is its job to detect such errors and respond accordingly.
 
-A result object can be of `io.Result`. In this case it has three properties:
+A result object can be of `io.Result`. In this case, it has three properties:
 
 * `xhr` is an underlying XHR object to process.
 * `options` is an original `options` object, which initialized this request.
@@ -239,7 +241,7 @@ A result object can be of `io.Result`. In this case it has three properties:
 
 Any other value is returned as is.
 
-This function is the first in the promise's `then`-chain. It performs following actions:
+This function is the first in the promise's `then`-chain. It performs the following actions:
 
 * If `status` is not in 2XX range, it returns a rejected promise with a value of `io.BadStatus`. That object will have all those three properties mentioned above.
 * If `options.returnXHR` was set, the XHR object will be returned.
@@ -270,13 +272,13 @@ This function can be overwritten for individual requests in `io()`'s `options` a
 
 ## `io.processData(xhr, options, data)`
 
-This procedure is used to configure an XHR object, and return a data object ready to be sent out. Arguments:
+This procedure is used to configure an XHR object and return a data object ready to be sent out. Arguments:
 
 * `xhr` is an XHR object that will be used for a request.
 * `options` is an original `options` object, which initialized this request.
 * `data` is an object from `options.data` or `null`.
 
-The default implementation performs following actions:
+The default implementation performs the following actions:
 
 * Checks headers for `Accept` header. If it is not set, sets it to `application/json`.
 * Checks the method. If it is GET or missing (GET is assumed), returns `null` meaning "no payload".
@@ -287,7 +289,7 @@ The default implementation performs following actions:
   * If it is missing, `Content-Type` is set to `application/json`, `data` is assumed to be JSON, it is stringified and returned.
 * Otherwise `data` is returned as is.
 
-This function is exposed solely to be replaced, or augmented (AOP-style) by users to accommodate unique requirements.
+This function is exposed solely to be replaced or augmented (AOP-style) by users to accommodate unique requirements.
 
 ## `io.prepareRequest(options)`
 
@@ -305,7 +307,7 @@ This is an array (initially empty). Each even element is a constructor, which is
 
 ## `io.mimeProcessors`
 
-This is an array (initially empty). Each even element can be one of this:
+This is an array (initially empty). Each even element can be one of these:
 
 * String to match MIME types with `===`.
 * Regular expression object to match MIME types with `RegExp.test()`.
@@ -316,7 +318,7 @@ If it is matched, then the corresponding odd element is a function that takes tw
 * `xhr` is an underlying XHR object to process.
 * `contentType` is a MIME type as string.
 
-If the function returns a non-`undefined` value, it will be ultimately returned to the user code as a result of I/O. Otherwise, the default processing continues, but no other MIME processors is going to be tried.
+If the function returns a non-`undefined` value, it will be ultimately returned to the user code as a result of I/O. Otherwise, the default processing continues, but no other MIME processors are going to be tried.
 
 ## `io.xhrTransport(options, prep)`
 
@@ -335,7 +337,7 @@ It is a dictionary object for transports. Its keys correspond to transport names
 
 ## `io.makeVerb(value, property)`
 
-A helper function that creates a function that augments an `options` object with a method or a transport:
+A helper function that creates a function that augments an `options` object with a method or transport:
 
 * `value` &mdash; a value to assign.
 * `property` &mdash; a property name to assign. Default: `'method'`.
@@ -360,15 +362,15 @@ async.par(
 
 ## `io.request(options, prep, level)`
 
-This is the main function that processes an I/O request. Its parameters:
+This is the main function that processes an I/O request. The parameters:
 
 * `options` &mdash; an `options` object, which describes an I/O request.
 * `prep` &mdash; an optional helper object made by `io.prepareRequest()`. It will be recreated from `options`, if not specified.
-* `level` &mdash; an optional index number, which is used to start checking services. If not specified, the services will be checked starting with the highest priority one. It is used by services to skip part of services, which already refused to accept this request.
+* `level` &mdash; an optional index number, which is used to start checking services. If not specified, the services will be checked to start with the highest priority one. It is used by services to skip part of services, which already refused to accept this request.
 
 The function returns a promise.
 
-Its algorithm:
+The algorithm:
 
 * Check services by priority from the highest to the lowest.
   * As soon as a service returns a promise, return it.
@@ -392,3 +394,13 @@ Includes a service into the registry. `service` is an object described above in 
 ## `io.detach(name)`
 
 Removes a service from the registry by its name.
+
+## `io.AbortRequest`
+
+It is a parameterless constructor, which returns an object with two properties:
+
+* `abort()` is a method, which should be called to abort a request. It takes no parameters and returns no values.
+* `promise` is a promise object, which becomes resolved when `abort()` is called.
+
+This class is modeled after [AbortController](https://developer.mozilla.org/en-US/docs/Web/API/AbortController).
+
