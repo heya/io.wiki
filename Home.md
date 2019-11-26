@@ -3,7 +3,7 @@
 `io` is used on browser to communicate with servers. It is a thin wrapper over
 [XMLHttpRequest](https://developer.mozilla.org/en-US/docs/Web/API/XMLHttpRequest) AKA **XHR**, and [fetch()](https://developer.mozilla.org/en-US/docs/Web/API/Fetch_API),
 based on promises (special fast implementation of promises is provided with [heya-async](https://github.com/heya/async)).
-With its modular design it can use other transports ([JSON-P](http://json-p.org/) and `<script>` come included), and I/O orchestration services (an application-level cache, a bundle service, and track for I/O requests), as well as flexible I/O mocking facilities.
+With its modular design it can use other transports ([JSON-P](http://json-p.org/) and `<script>` come included), and I/O orchestration services (an application-level cache, a `bundle` service, and track for I/O requests), as well as flexible I/O mocking facilities.
 
 It has three main purposes:
 
@@ -29,13 +29,13 @@ All of them are built on top of:
 
 See the [main API](Main-API), and [How to include](How-to-include) for more details.
 
-Following services, which work transparently with the above API:
+The following [services](Services) come bundled with `io` and work transparently with the above API:
 
-* [bundle](bundle) &mdash; bundles several calls together, sends them as a bundle, perform I/O locally on server, which sends the results back, unbundles them, and returns transparently to subscribers.
+* [bundle](bundle) &mdash; bundles several calls together, sends them as a bundle, perform I/O locally on a server, which sends the results back, unbundles them, and returns transparently to subscribers.
   * [Why bundle?](Why-bundle%3F) &mdash; the answers!
 * [cache](cache) &mdash; an application-level flexible cache, which is completely controlled by an application.
 * [track](track) &mdash; tracks I/O reusing duplicated requests, waiting for a request in flight, instead of issuing another request, and so on.
-* [mock](mock) &mdash; allows to intercept and process I/O requests on client by returning constants or calculated values, redirecting, and so on. A must for writing tests!
+* [mock](mock) &mdash; allows to intercept and process I/O requests on a client by returning constants or calculated values, redirecting, and so on. A must for writing tests!
 * [bust](bust) &mdash; helps to generate a randomized query value to bust browser's cache.
 * [retry](retry) &mdash; retries unreliable services.
 
