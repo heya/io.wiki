@@ -31,7 +31,7 @@ The snippet below will retry all requests failed with 5XX up to 3 times:
 const req = io.get({
   url: '/abc',
   retries: 3,
-  continueRetries: xhr => xhr.status >= 500
+  continueRetries: result => result.xhr.status >= 500
 });
 ```
 
@@ -43,7 +43,7 @@ Imagine that our server is being updated and while it restarts a deployment syst
 const req = io.get({
   url: '/abc',
   retries: 0, // important!
-  continueRetries: xhr => xhr.status >= 502 && xhr.status <= 504
+  continueRetries: result => result.xhr.status >= 502 && result.xhr.status <= 504
 });
 ```
 
@@ -56,7 +56,7 @@ const req = io.get({
   url: '/status',
   query: {pId: 12345},
   retries: 0, // no limit
-  continueRetries: xhr => xhr.status == 204
+  continueRetries: result => result.xhr.status == 204
 });
 ```
 
@@ -67,7 +67,7 @@ Let's implement [exponential backoff and jitter](https://aws.amazon.com/blogs/ar
 ```js
 const CAP = 5000; // Delays should be less than 5 seconds
 
-io.retry.initDelay = 100; // we start with 100 millisecods
+io.retry.initDelay = 10; // we start with 10 milliseconds
 io.retry.nextDelay = delay => {
   const jitter = delay * Math.random();
   return Math.min(CAP, delay + jitter);
