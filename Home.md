@@ -60,6 +60,7 @@ Don't forget to check out code snippets in the cookbooks:
   * [Cookbook: mock](./Cookbook:-mock)
   * [Cookbook: track](./Cookbook:-track)
   * [Cookbook: bust](./Cookbook:-bust)
+  * [Cookbook: retry](./Cookbook:-retry)
 * Transports:
   * [Cookbook: jsonp](./Cookbook:-jsonp)
   * [Cookbook: load](./Cookbook:-load)
