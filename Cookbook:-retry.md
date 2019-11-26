@@ -10,7 +10,7 @@ io.retry.initDelay = 100; // ms (the default: 50)
 io.retry.attach();
 ```
 
-See [How to include](How-to-include) for more details.
+See [How to include](How-to-include) for more details. See [retry](retry) for the full documentation.
 
 # Retry any failures
 
