@@ -1,8 +1,10 @@
 `load()` is a helper to include JavaScript files dynamically based on the general infrastructure of `io()`.
 
+Don't forget to consult [the cookbook](./Cookbook:-load) to see working snippets solving simple real-world problems.
+
 # The main API
 
-`io.load()` is modelled on `io.get()`. It supports the same arguments, and returns a promise.
+`io.load()` is modelled on `io.get()`. It supports the same arguments and returns a promise.
 
 ## `io.load(url|options, [query])`
 
@@ -39,4 +41,4 @@ Certain optional properties of `options` are ignored completely:
 * `wait`, `cache`, `bundle` &mdash; all advanced tools are bypassed.
 * `processSuccess` &mdash; this function extracts data from XHR, while a script does not return any.
 
-While XHR request can be canceled, a script request cannot. No progress requests are sent out either.
+While an XHR request can be canceled, a script request cannot. No progress requests are sent out either.
