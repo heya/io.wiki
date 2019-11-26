@@ -13,7 +13,7 @@ In order to use bundling, a simple server-side code is required. A reference imp
 
 The rationale of bundling discussed in [Why bundle?](Why-bundle%3F)
 
-Don't forget to consult [Cookbook: bundle](Cookbook:-bundle) to see working snippets solving simple real-world problems.
+Don't forget to consult [Cookbook: bundle](./Cookbook:-bundle) to see working snippets solving simple real-world problems.
 
 This service requires [track](track) to be active. If used with [cache](cache), it can save bundled results for future use. In general, [cache](cache) is a recommended companion service.
 
