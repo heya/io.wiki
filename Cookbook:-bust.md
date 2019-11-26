@@ -1,4 +1,6 @@
-Just including `io.bust` activates it. See [How to include](How-to-include) for more details.
+Just including `io.bust` activates it.
+
+See [How to include](How-to-include) for more details. See [bust](bust) for the full documentation.
 
 # Simple cache-busting
 
