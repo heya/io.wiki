@@ -1,6 +1,6 @@
 The main functionality of `heya-io` is in file `io.js`, which should be included. As a general entry point it uses `main.js`, which includes the [main API](Main-API), and includes and enables [track](track), [cache](cache), and [bundle](bundle) services.
 
-See [How to include](How-to-include) for more details.
+See [How to include](How-to-include) for more details. See [main](Main-API) for the full documentation.
 
 # Make GET request
 
