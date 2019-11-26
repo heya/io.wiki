@@ -7,12 +7,12 @@
 The rest of the properties are all optional with reasonable defaults:
 
 * `method` is an [HTTP method](https://tools.ietf.org/html/rfc2616#section-9) (including [PATCH](https://tools.ietf.org/html/rfc5789)) as a string. Default: 'GET'.
-* `query` is a query dictionary (a key/value hash), which is used to form a query part of URL after `'?'`. Values of such dictionary can be strings,
-  or arrays of strings to form multiple values with the same key. If URL already contains a query part, it is added as is without checking for duplicates. Default: none.
+* `query` is a query dictionary (a key/value hash), which is used to form a query part of URL after `'?'`. The values of the dictionary should be strings,
+  or arrays of strings to form multiple values with the same key. If URL already contains a query part, it is added as-is without checking for duplicates. Default: none.
 * `data` is a data object to send. For GET method it is assumed to be a query object if `query` is not specified. For all other requests, it is assumed to be a payload.
-  If `data` is an object of `FormData`, `ArrayBuffer`, `Blob`, or `Document`, it is sent as is. Otherwise, if `Content-Type` is `application/json` or missing,
+  If `data` is an object of `FormData`, `ArrayBuffer`, `Blob`, or `Document`, it is sent as-is. Otherwise, if `Content-Type` is `application/json` or missing,
   `data` is assumed to be a JSON object and stringified. In all other cases it is assumed to be a preformatted value, and send as is. Default: none.
-* `headers` is a dictionary (a key/value hash), which is used to set request headers. Values of such a dictionary can be strings,
+* `headers` is a dictionary (a key/value hash), which is used to set request headers. The values of the dictionary should be strings,
   or arrays of strings to form multiple values with the same key. Default: none, but if there is no `Accept` header, it is set to `application/json`.
 
 The next batch of properties is directly related to an underlying [XHR request](https://developer.mozilla.org/en-US/docs/Web/API/XMLHttpRequest):
@@ -81,6 +81,8 @@ io('http://example.com').then(
 );
 ```
 
+Don't forget to consult [the cookbook](./Cookbook:-main) to see working snippets solving simple real-world problems.
+
 ## Returned values
 
 In case of success `io()` tries to return already decoded values from a JSON string, an XML string, or a string response itself otherwise.
@@ -91,7 +93,7 @@ In case of success `io()` tries to return already decoded values from a JSON str
 
 In case of failure `io()` returns an error object (all three types are described below) with the following properties:
 
-* `xhr` &mdash; an XHR object as is. Can be `null` if transport does not use XHR.
+* `xhr` &mdash; an XHR object as is. It can be `null` if transport does not use XHR.
 * `options` &mdash; a request description described above.
 * `event` &mdash; a raw event object, which describes a problem, or `null`, if not used.
 
@@ -153,7 +155,7 @@ Yet another alias of `io.delete()`.
 
 # Exposed properties
 
-Following properties are available to customize all aspects of I/O handling.
+The following properties are available to customize all aspects of I/O handling.
 
 ## `io.Result`
 
@@ -239,7 +241,7 @@ A result object can be of `io.Result`. In this case, it has three properties:
 * `options` is an original `options` object, which initialized this request.
 * `event` is a [load event](https://developer.mozilla.org/en-US/docs/Web/Events/load) object, which finished the request. It can be `null`.
 
-Any other value is returned as is.
+Any other value is returned as-is.
 
 This function is the first in the promise's `then`-chain. It performs the following actions:
 
@@ -287,7 +289,7 @@ The default implementation performs the following actions:
 * Checks headers for `Content-Type`.
   * If it is `application/json`, `data` is assumed to be JSON, it is stringified and returned.
   * If it is missing, `Content-Type` is set to `application/json`, `data` is assumed to be JSON, it is stringified and returned.
-* Otherwise `data` is returned as is.
+* Otherwise `data` is returned as-is.
 
 This function is exposed solely to be replaced or augmented (AOP-style) by users to accommodate unique requirements.
 
@@ -303,7 +305,7 @@ Calculating this triplet is more efficient than calling individual functions. To
 
 ## `io.dataProcessors`
 
-This is an array (initially empty). Each even element is a constructor, which is used by `instanceof` operator to match `data` instance. If it is matched, then the corresponding odd element is a function with the same signature as `io.processData()` described above. It returns a new data object using `xhr`, `options`, and `data` as inputs. It can explore and set headers kept by `xhr`.
+This is an array (initially empty). Each even element is a constructor, which is used by `instanceof` operator to match the `data` instance. If it is matched, then the corresponding odd element is a function with the same signature as `io.processData()` described above. It returns a new data object using `xhr`, `options`, and `data` as inputs. It can explore and set headers.
 
 ## `io.mimeProcessors`
 
@@ -373,13 +375,13 @@ The function returns a promise.
 The algorithm:
 
 * Check services by priority from the highest to the lowest.
-  * As soon as a service returns a promise, return it.
+  * As soon as service returns a promise, return it.
 * Check transports, and call a match.
 * Otherwise try to make an XHR call.
 
 ## `io.services`
 
-An array of service records sorted by priority from the lowest to the highest. Each record is an object with following properties:
+An array of service records sorted by priority from the lowest to the highest. Each record is an object with the following properties:
 
 * `name` &mdash; a unique service name.
 * `priority` &mdash; a number usually from 0 to 100. The higher priority, the earlier a service is consulted.
