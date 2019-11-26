@@ -37,6 +37,7 @@ Following services, which work transparently with the above API:
 * [track](track) &mdash; tracks I/O reusing duplicated requests, waiting for a request in flight, instead of issuing another request, and so on.
 * [mock](mock) &mdash; allows to intercept and process I/O requests on client by returning constants or calculated values, redirecting, and so on. A must for writing tests!
 * [bust](bust) &mdash; helps to generate a randomized query value to bust browser's cache.
+* [retry](retry) &mdash; retries unreliable services.
 
 Following simple transports are there as well:
 
