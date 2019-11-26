@@ -1,4 +1,4 @@
-`heya-io` can be installed with `npm` (newer versions instal packages using a flat structure) or `bower`. The former puts packages into `node_modules/`, the latter puts into `bower_components/`. In examples below we assume that `npm` was used.
+`heya-io` can be installed with `npm` (newer versions install packages using a flat structure) or `bower`. The former put packages into `node_modules/`, the latter put into `bower_components/`. In the examples below, we assume that `npm` was used.
 
 ## AMD
 
@@ -48,6 +48,7 @@ The map of AMD modules:
 | `track.js`    | `io`       | `io.track`  | Track service.         |
 | `cache.js`    | `io`       | `io.cache`  | Cache service.         |
 | `bundle.js`   | `io`       | `io.bundle` | Bundle service.        |
+| `retry.js`    | `io`       | `io.retry`  | Retry service.         |
 | `FauxXHR.js`  | `FauxXHR`  |             | General utility.       |
 | `scaffold.js` | `scaffold` |             | Service utility.       |
 | `main.js`     | `io`       |             | Main + cache + bundle  |
@@ -89,6 +90,7 @@ By default, `heya-io` uses `heya.io` global namespace. Mapping of files to globa
 | `dist/track.js`    | `heya.io.track`    | Track service.         |
 | `dist/cache.js`    | `heya.io.cache`    | Cache service.         |
 | `dist/bundle.js`   | `heya.io.bundle`   | Bundle service.        |
+| `dist/retry.js`    | `heya.io.retry`    | Retry service.         |
 | `dist/FauxXHR.js`  | `heya.io.FauxXHR`  | General utility.       |
 | `dist/scaffold.js` | `heya.io.scaffold` | Service utility.       |
 | `dist/main.js`     | `heya.io`          | Main + cache + bundle  |
@@ -108,5 +110,6 @@ Implicitly `io` does not depend on any other package. Following internal depende
 * `track.js` &mdash; `io.js`, `scaffold.js`
 * `cache.js` &mdash; `io.js`, `scaffold.js`, `FauxXHR.js`
 * `bundle.js` &mdash; `io.js`, `scaffold.js`, `track.js`, `FauxXHR.js`
+* `retry.js` &mdash; `io.js`, `scaffold.js`
 * `mock.js` &mdash; `io.js`, `scaffold.js`, `FauxXHR.js`
 * `url.js` &mdash; no dependencies.
