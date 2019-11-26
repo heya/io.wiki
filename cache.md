@@ -1,12 +1,14 @@
 `io.cache` provides an application-level cache, so a client-side code may control and clear cache depending on application logic.
 
+Don't forget to consult [the cookbook](./Cookbook:-cache) to see working snippets solving simple real-world problems.
+
 # Logic
 
 If `options` object has a Boolean property `cache`, it tells the cache service to process or to ignore a request. Otherwise, a default algorithm is used described in [Service](Service) documentation.
 
 If `options` object has a property `bust` (see [bust](bust)), and it is truthy, it ignores the value of `cache` assuming that this request should not be cached.
 
-When `cache` retrieves a piece of information, it constructs a fake XHR object, which mimics the real `XMLHttpRequest`. In most cases, there is no difference for an application which one is used.
+When `cache` retrieves a piece of information, it constructs a fake XHR object, which mimics the real `XMLHttpRequest`. In most cases, there is no difference in an application in which one is used.
 
 # Exposed properties
 
