@@ -8,7 +8,7 @@ io.fetch.attach();
 io.fetch.detach();
 ```
 
-See [How to include](How-to-include) for more details.
+See [How to include](How-to-include) for more details. See [fetch](fetch) for the full documentation.
 
 # Set fetch defaults
 
