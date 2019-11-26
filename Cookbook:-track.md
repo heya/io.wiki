@@ -5,7 +5,7 @@ In order to use `io.track` make sure that it is enabled:
 io.track.attach();
 ```
 
-See [How to include](How-to-include) for more details.
+See [How to include](How-to-include) for more details. See [track](track) for the full documentation.
 
 # Register an interest
 
