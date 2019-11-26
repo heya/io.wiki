@@ -20,6 +20,8 @@ The function takes three parameters:
 
 The function should return a truthy value to continue iterations, and a falsy value to terminate them and return whatever we have at this moment.
 
+The default implementation returns a truthy value for all non-2XX status codes continuing retries, and returns a truthy value otherwise.
+
 # Exposed properties
 
 Like any service, `io.retry` works transparently with `io`, but it exposes some helpers.
