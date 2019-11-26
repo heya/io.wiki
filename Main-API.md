@@ -81,7 +81,11 @@ io('http://example.com').then(
 );
 ```
 
-Don't forget to consult [the cookbook](./Cookbook:-main) to see working snippets solving simple real-world problems.
+Don't forget to consult the cookbook to see working snippets solving simple real-world problems:
+
+* [Main](./Cookbook:-main)
+* [Manipulating requests](./Cookbook:-manipulate-requests)
+* [Manipulating responses](./Cookbook:-manipulate-responses)
 
 ## Returned values
 
