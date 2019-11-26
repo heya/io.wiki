@@ -1,5 +1,7 @@
 `jsonp()` is a helper to make [JSON-P](http://json-p.org/) calls based on the general infrastructure of `io()`.
 
+Don't forget to consult [the cookbook](./Cookbook:-jsonp) to see working snippets solving simple real-world problems.
+
 # The main API
 
 `io.jsonp()` is modelled on `io.get()`. It supports the same arguments, and returns a promise.
@@ -48,4 +50,4 @@ Certain optional properties of `options` are ignored completely:
 * `wait`, `cache`, `bundle` &mdash; all advanced tools are bypassed.
 * `processSuccess` &mdash; this function extracts data from XHR, while JSON-P produces data ready to use.
 
-While XHR request can be canceled, JSON-P request cannot. No progress requests are sent out either.
+While an XHR request can be canceled, a JSON-P request cannot. No progress requests are sent out either.
