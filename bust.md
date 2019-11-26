@@ -1,6 +1,6 @@
 `bust` is a helper to generate a randomized query value to bust a browser's cache.
 
-Don't forget to consult [Cookbook: bust](Cookbook:-bust) to see working snippets solving simple real-world problems.
+Don't forget to consult [the cookbook](./Cookbook:-bust) to see working snippets solving simple real-world problems.
 
 # The main API
 
