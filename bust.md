@@ -1,19 +1,21 @@
 `bust` is a helper to generate a randomized query value to bust a browser's cache.
 
+Don't forget to consult [Cookbook: bust](Cookbook:-bust) to see working snippets solving simple real-world problems.
+
 # The main API
 
-`bust` doesn't provide an elaborate API. Instead it updates `io` to include this functionality. Two helper properties, and one `options` property, are defined.
+`bust` doesn't provide an elaborate API. Instead it updates `io` to include this functionality. Two helper properties and one `options` property are defined.
 
-In order to use, it should be included. No other activation is required.
+In order to use it, it should be included. No other action is required.
 
 ## `options.bust`
 
-This property allows to opt in a cache busting. If it is truthy, its value is interpreted like that:
+This property allows you to opt-in a cache-busting. If it is truthy, its value is interpreted like that:
 
 * `true` &mdash; in this case `io.bustKey` is used to form a cache-busting query value. See below for more details.
 * a string &mdash; the value to use as a query key.
 
-If `options.bust` is falsy, an I/O request would not use an automated cache busting. If `options.bust` is truthy, [cache](cache) module will not cache a request result.
+If `options.bust` is falsy, an I/O request would not use an automated cache-busting. If `options.bust` is truthy, [cache](cache) module will not cache a request result.
 
 ## `io.bustKey`
 
