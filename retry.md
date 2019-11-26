@@ -4,13 +4,13 @@
 
 A request is processed only if it explicitly registered: `options` object should have an integer property `retries`.
 
-If `options.retries` is positive, it limits how many times we can retry an external server. Additionally, we can specify a function property `isFailed()`, which can terminate retries earlier by returning `false`. If it returns `true` and `retries` are not exhausted yet, the service will continue repeating calls.
+If `options.retries` is positive, it limits how many times we can retry an external server. Additionally, we can specify a function property `continueRetries()`, which can terminate retries earlier by returning `false`. If it returns `true` and `retries` are not exhausted yet, the service will continue repeating calls.
 
-If `options.retries` is non-positive (zero or negative) retries are driven solely by `isFailed()` &mdash; requests will continue until it returns `false`.
+If `options.retries` is non-positive (zero or negative) retries are driven solely by `continueRetries()` &mdash; requests will continue until it returns `false`.
 
 Every retry is subject to delay, which can be controlled externally. See below for more details.
 
-## `options.isFailed(xhr, retry, options)`
+## `options.continueRetries(xhr, retry, options)`
 
 The function takes three parameters:
 
@@ -20,7 +20,7 @@ The function takes three parameters:
 
 The function should return a truthy value to continue iterations, and a falsy value to terminate them and return whatever we have at this moment.
 
-The default implementation returns a truthy value for all non-2XX status codes continuing retries, and returns a truthy value otherwise.
+The default implementation returns a truthy value for all non-2XX status codes continuing retries and returns a truthy value otherwise.
 
 # Exposed properties
 
@@ -41,8 +41,8 @@ This variable can take integer values, which specify a delay in milliseconds for
 This function takes three parameters:
 
 * `delay` &mdash; an integer value for a previous delay in milliseconds. The very first call will have a value of `io.retry.initDelay`.
-* `retry` &mdash; the same as in `options.isFailed()` described above.
-* `options` &mdash; the same as in `options.isFailed()` described above.
+* `retry` &mdash; the same as in `options.continueRetries()` described above.
+* `options` &mdash; the same as in `options.continueRetries()` described above.
 
 The returned value is an integer number of milliseconds to use to delay this retry.
 
