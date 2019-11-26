@@ -10,11 +10,11 @@ io.cache.storage = io.cache.makeStorage('localStorage');
 io.cache.attach();
 ```
 
-See [How to include](How-to-include) for more details.
+See [How to include](How-to-include) for more details. See [cache](cache) for the full documentation.
 
 # Opt-out from caching
 
-By default, all GET requests will be cached. How to opt out?
+By default, all GET requests will be cached. How to opt-out?
 
 ```js
 var req = io.get({
