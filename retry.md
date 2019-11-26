@@ -1,5 +1,7 @@
 `io.retry` retries unreliable services. Obviously this feature should be used with great care.
 
+Don't forget to consult [the cookbook](./Cookbook:-retry) to see working snippets solving simple real-world problems.
+
 # Logic
 
 A request is processed only if it explicitly registered: `options` object should have an integer property `retries`.
