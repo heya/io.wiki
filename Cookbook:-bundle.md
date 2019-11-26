@@ -11,7 +11,7 @@ io.bundle.url = '/custom/bundle'; // URL for a bundler
 io.bundle.attach();
 ```
 
-See [How to include](How-to-include) for more details.
+See [How to include](How-to-include) for more details. See [bundle](bundle) for the full documentation.
 
 # Time-based bundling
 
