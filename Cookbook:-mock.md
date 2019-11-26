@@ -5,7 +5,7 @@ In order to use `io.mock` make sure that it is enabled:
 io.mock.attach();
 ```
 
-See [How to include](How-to-include) for more details.
+See [How to include](How-to-include) for more details. See [mock](mock) for the full documentation.
 
 # Return a constant value
 
