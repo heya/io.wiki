@@ -1,8 +1,10 @@
 `io.mock` mocks I/O requests by calling a client-based function, which decides what to return as a value for the request. It is indispensable for rapid application development, and for testing of any kind.
 
+Don't forget to consult [the cookbook](./Cookbook:-mock) to see working snippets solving simple real-world problems.
+
 # Logic
 
-If `options` object has a Boolean property `mock`, it tells the track service to process or ignore a request. Otherwise, a default algorithm is used described in [Service](Service) documentation.
+If `options` object has a Boolean property `mock`, it tells the `track` service to process or ignore a request. Otherwise, a default algorithm is used described in [Service](Service) documentation.
 
 # `io.mock(url, callback)`
 
@@ -55,7 +57,7 @@ An array of objects with two properties:
 * `url` &mdash; a regular expression to match a URL.
 * `callback` &mdash; a function to call, when we have a match.
 
-Items are stored on the first-come-first-served basis. The first matching entry always wins. Attempts to add the same regular expression several times will replace the current `callback`.
+Items are stored on a first-come-first-served basis. The first matching entry always wins. Attempts to add the same regular expression several times will replace the current `callback`.
 
 ## `io.mock.match`
 
@@ -64,7 +66,7 @@ An array of objects with two properties:
 * `url` &mdash; a function to match a URL.
 * `callback` &mdash; a function to call, when we have a match.
 
-Items are stored on the first-come-first-served basis. The first matching entry always wins. Attempts to add the same regular expression several times will replace the current `callback`.
+Items are stored on a first-come-first-served basis. The first matching entry always wins. Attempts to add the same regular expression several times will replace the current `callback`.
 
 ## Standard service properties
 
