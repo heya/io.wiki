@@ -18,10 +18,11 @@ io.processOptions = options => {
 
   for (let i = 0; i < redirectSources.length; ++i) {
     const redirect = redirectSources[i];
-    if (redirect.length && options.url.substr(0, redirect.length) === redirect &&
-        options.url.charAt(redirect.length) === '/') {
+    if (redirect.length && options.url.substr(0, redirect.length) === redirect
+        && options.url.charAt(redirect.length) === '/') {
       const newOptions = Object.create(options);
-      newOptions.url = redirects[redirect] + newOptions.url.substr(redirect.length);
+      newOptions.url = redirects[redirect] +
+        newOptions.url.substr(redirect.length);
       return newOptions;
     }
   }
@@ -60,7 +61,8 @@ io.processOptions = options => {
   if (oauth2Tokens) {
     for (let i = 0; i < remoteHosts.length; ++i) {
       const remoteHost = remoteHosts[i];
-      if (remoteHost.length && options.url.substr(0, remoteHost.length) === remoteHost) {
+      if (remoteHost.length && options.url.substr(0, remoteHost.length) ===
+          remoteHost) {
         const newOptions = Object.create(options);
         newOptions.headers = newOptions.headers ? {...newOptions.headers} : {};
         if (!newOptions.headers.Authorization) {
