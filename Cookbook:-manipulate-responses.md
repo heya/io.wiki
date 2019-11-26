@@ -1,4 +1,4 @@
-This is part of the main module.
+This is part of the main module. See [main](Main-API) for the full documentation.
 
 # Process possible offline errors
 
