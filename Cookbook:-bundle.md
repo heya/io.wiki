@@ -5,7 +5,7 @@ In order to use `io.bundle` make sure that it is enabled:
 // set custom properties (can be done at any time)
 io.bundle.waitTime = 30; // ms
 io.bundle.url = '/custom/bundle'; // URL for a bundler
-// defaults are sane, so you are unlikely to modify anything
+// defaults are sane, so you are unlikely to break anything
 
 // activate the package
 io.bundle.attach();
