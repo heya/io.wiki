@@ -1,20 +1,22 @@
 `io.track` tracks I/O requests in flight. Duplicated requests are not issued, but a promise for an unfinished request is reused. It allows to register requests initiated outside of `io`, and register requests without initiating an I/O. `io.track` serves as a companion for [cache](cache) and [bundle](bundle) services.
 
+Don't forget to consult [the cookbook](./Cookbook:-track) to see working snippets solving simple real-world problems.
+
 # Logic
 
-If `options` object has a Boolean property `track`, it tells the track service to process or ignore a request. Otherwise a default algorithm is used described in [Service](Service) documentation.
+If `options` object has a Boolean property `track`, it tells the `track` service to process or ignore a request. Otherwise, a default algorithm is used described in [Service](Service) documentation.
 
 # Exposed properties
 
-As any service, `io.track` works transparently with `io`, but it exposes some helpers.
+Like any service, `io.track` works transparently with `io`, but it exposes some helpers.
 
 ## `io.track.fly(options)`
 
-This function takes `options` of an I/O request, and returns a promise, which will be resolved, when an I/O is finished. It can be used to register an I/O already in progress started outside of `io`.
+This function takes `options` of an I/O request, and returns a promise, which will be resolved when an I/O is finished. It can be used to register an I/O already in progress started outside of `io`.
 
 ## `io.track.isFlying(options)`
 
-This function checks, if an I/O request described by `options` is marked as "in flight". It returns a false value, if the request is unknown, or a corresponding deferred object.
+This function checks, if an I/O request described by `options` is marked as "in-flight". It returns a false value, if the request is unknown, or a corresponding deferred object.
 
 If `io` is instrumented to use the standard `Promise`, its deferred object contains three property:
 
