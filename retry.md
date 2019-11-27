@@ -12,17 +12,26 @@ If `options.retries` is non-positive (zero or negative) retries are driven solel
 
 Every retry is subject to delay, which can be controlled externally. See below for more details.
 
-## `options.continueRetries(xhr, retry, options)`
+# Options
 
-The function takes three parameters:
+## `options.continueRetries(result, retry)`
 
-* `xhr` &mdash; an [XHR](https://developer.mozilla.org/en-US/docs/Web/API/XMLHttpRequest) object returned from a transport. It can be inspected to terminate retries. For example, `xhr.status` can be used to inspect the returned status code.
+The function takes two parameters:
+
+* `result` &mdash; an [io.Result](./Main-API#ioresult) wrapper returned from transport. It can be inspected to terminate retries. For example, `result.xhr.status` can be used to inspect the returned status code. The other useful property is `result.options`, which was used to make the request.
 * `retry` &mdash; an integer starting with 1 to number retries.
-* `options` &mdash; the options object used to initiate this request.
 
 The function should return a truthy value to continue iterations, and a falsy value to terminate them and return whatever we have at this moment.
 
 The default implementation returns a truthy value for all non-2XX status codes continuing retries and returns a truthy value otherwise.
+
+## `options.initDelay`
+
+*Since 1.9.1:* This is an initial delay in milliseconds. If it is specified it supersedes `io.retry.initDelay` on a per-request basis. See `io.retry.initDelay` below for more details.
+
+## `options.nextDelay(delay, retry, options)`
+
+*Since 1.9.1:* This is a function to calculate an actual delay. If it is specified it supersedes `io.retry.nextDelay()` on a per-request basis. See `io.retry.nextDelay()` below for more details.
 
 # Exposed properties
 
@@ -53,4 +62,3 @@ The default implementation returns `delay` unchanged, but by overriding this fun
 ## Standard service properties
 
 See [Service](Service) documentation for more details.
-
