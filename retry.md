@@ -51,7 +51,9 @@ This variable can take integer values, which specify a delay in milliseconds for
 
 This function takes three parameters:
 
-* `delay` &mdash; an integer value for a previous delay in milliseconds. The very first call will have a value of `io.retry.initDelay`.
+* `delay` &mdash; an integer value for a previous delay in milliseconds.
+  * **Important:** the very first call will have a value of `io.retry.initDelay` or `options.initDelay`.
+    Take it into account if you make computations.
 * `retry` &mdash; the same as in `options.continueRetries()` described above.
 * `options` &mdash; the same as in `options.continueRetries()` described above.
 
