@@ -79,6 +79,7 @@ The same algorithm implemented for a specific request:
 ```js
 const req = io.get({
   url: '/abc',
+  retries: 3,
   initDelay: 10,
   nextDelay(delay) {
     const jitter = delay * Math.random();
