@@ -73,3 +73,16 @@ io.retry.nextDelay = delay => {
   return Math.min(CAP, delay + jitter);
 };
 ```
+
+The same algorithm implemented for a specific request:
+
+```js
+const req = io.get({
+  url: '/abc',
+  initDelay: 10,
+  nextDelay(delay) {
+    const jitter = delay * Math.random();
+    return Math.min(CAP, delay + jitter);
+  }
+});
+```
