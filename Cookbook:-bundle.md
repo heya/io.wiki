@@ -13,6 +13,21 @@ io.bundle.attach();
 
 See [How to include](How-to-include) for more details. See [bundle](bundle) for the full documentation.
 
+# Exclude all local calls
+
+```js
+const oldBundleOptIn = io.bundle.optIn.bind(io.bundle);
+io.bundle.optIn = options => {
+  if (!oldBundleOptIn(options)) return false;
+  const match = /^https?:\/\/(.*)$/.exec(options.url);
+  if (!match) return false;
+  const domain = match[1].toLowerCase();
+  if (domain === 'localhost' || /^localhost[:\/]/.test(domain)) return false;
+  return true;
+}
+io.bundle.attach();
+```
+
 # Time-based bundling
 
 By default bundles are formed within 20ms window. That's probably enough to capture all I/O requests issued on a current execution thread,
