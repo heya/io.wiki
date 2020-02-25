@@ -200,7 +200,7 @@ const getUrl = options => {
 How to use it:
 
 ```js
-const url = getUrl({url: '$gadgets/-list', query: {a: 1}});
+const url = getUrl({url: '$widgets/-list', query: {a: 1}});
 // https://widgets.example.com/api/2/-list?a=1
 
 const a = document.getElementById('myAnchor');
