@@ -149,3 +149,39 @@ async.par(
   });
 });
 ```
+
+# Virtualize hosts
+
+Use pseudo-hosts in a program, but keep actual URLs in settings:
+
+```js
+const redirects = {
+  $widgets: 'https://widgets.example.com/api/2',
+  $gadgets: 'https://gadgets.example.com/api/1'
+};
+const redirectSources = Object.keys(redirects);
+
+const prevProcessOptions = io.processOptions;
+io.processOptions = options => {
+  options = prevProcessOptions(options);
+
+  for (let i = 0; i < redirectSources.length; ++i) {
+    const redirect = redirectSources[i];
+    if (redirect.length && options.url.substr(0, redirect.length) === redirect &&
+        options.url.charAt(redirect.length) === '/') {
+      const newOptions = Object.create(options);
+      newOptions.url = redirects[redirect] + newOptions.url.substr(redirect.length);
+      return newOptions;
+    }
+  }
+
+  return options;
+};
+```
+
+How to use:
+
+```js
+// GET https://widgets.example.com/api/2/123
+const data = await io.get('$widgets/123');
+```
