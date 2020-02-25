@@ -179,7 +179,7 @@ io.processOptions = options => {
 };
 ```
 
-How to use:
+How to use it:
 
 ```js
 // GET https://widgets.example.com/api/2/123
@@ -191,8 +191,18 @@ const data = await io.get('$widgets/123');
 Use a URL outside of heya:
 
 ```js
-const getURL = url => {
-  const options = io.processOptions(url);
-  return io.buildURL(options);
+const getUrl = options => {
+  if (typeof options == 'string') options = {url: options};
+  return io.buildUrl(io.processOptions(options));
 };
+```
+
+How to use it:
+
+```js
+const url = getUrl({url: '$gadgets/-list', query: {a: 1}});
+// https://widgets.example.com/api/2/-list?a=1
+
+const a = document.getElementById('myAnchor');
+a.src = url;
 ```
