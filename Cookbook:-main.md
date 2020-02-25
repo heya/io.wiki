@@ -122,7 +122,18 @@ io.get('/url', {q: 1}).then(function (value) {
 
 # Run several requests in parallel
 
-We will use [heya-async](https://github.com/heya/async):
+Using `Promise.all()`:
+
+```js
+Promise.all([
+  io.get('/url', {q: 1}),
+  io.get('/url', {q: 2})
+]).then(values => {
+  values.forEach((value, index) => console.log('Request #' + index ':', value));
+}).catch(error => console.log('Some request has failed: ', error));
+```
+
+Using [heya-async](https://github.com/heya/async):
 
 ```js
 async.par(
@@ -137,12 +148,4 @@ async.par(
     }
   });
 });
-```
-
-Using `Promise.all()`:
-
-```js
-Promise.all([io.get('/url', {q: 1}), io.get('/url', {q: 2})]).then(values => {
-  values.forEach((value, index) => console.log('Request #' + index ':', value));
-}).catch(error => console.log('Some request has failed: ', error));
 ```
