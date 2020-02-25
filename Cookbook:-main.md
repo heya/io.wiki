@@ -185,3 +185,14 @@ How to use:
 // GET https://widgets.example.com/api/2/123
 const data = await io.get('$widgets/123');
 ```
+
+# Build a URL
+
+Use a URL outside of heya:
+
+```js
+const getURL = url => {
+  const options = io.processOptions(url);
+  return io.buildURL(options);
+};
+```
