@@ -205,4 +205,5 @@ const url = getUrl({url: '$gadgets/-list', query: {a: 1}});
 
 const a = document.getElementById('myAnchor');
 a.src = url;
+// <a id="myAnchor" src="https://widgets.example.com/api/2/-list?a=1">link</a>
 ```
