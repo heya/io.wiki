@@ -204,6 +204,6 @@ const url = getUrl({url: '$widgets/-list', query: {a: 1}});
 // https://widgets.example.com/api/2/-list?a=1
 
 const a = document.getElementById('myAnchor');
-a.src = url;
-// <a id="myAnchor" src="https://widgets.example.com/api/2/-list?a=1">link</a>
+a.href = url;
+// <a id="myAnchor" href="https://widgets.example.com/api/2/-list?a=1">link</a>
 ```
